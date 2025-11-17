@@ -1,0 +1,283 @@
+﻿
+@{
+    ViewBag.Title = "Trang chủ";
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+}
+
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng nhập</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background: linear-gradient(135deg, #3a7bd5, #00d2ff);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .card {
+            border-radius: 15px;
+        }
+
+        label {
+            font-weight: 600;
+        }
+
+        .login-title {
+            color: #3a7bd5;
+        }
+
+        .btn-login {
+            background-color: #3a7bd5;
+            border: none;
+            border-radius: 10px;
+        }
+
+            .btn-login:hover {
+                background-color: #2f5ec8;
+            }
+    </style>
+</head>
+<body>
+    <div class="container-fluid min-vh-100 py-5">
+        <div class="row justify-content-center align-items-center h-100">
+            <div class="col-md-5">
+                <div class="card shadow-lg p-4">
+
+                    <div class="text-center mb-4">
+                        <h3 class="fw-bold login-title">ĐĂNG NHẬP</h3>
+                        <p class="text-muted">Nhập thông tin tài khoản của bạn</p>
+                    </div>
+
+                    <form method="post" action="/TaiKhoan/DangNhap">
+                        <div class="form-group mb-3">
+                            <label for="email" class="form-label">Tên đăng nhập (Email)</label>
+                            <input type="text" class="form-control shadow-sm" id="email" name="email" placeholder="Nhập tên đăng nhập" required style="border-radius: 10px;">
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="password" class="form-label">Mật khẩu</label>
+                            <input type="password" class="form-control shadow-sm" id="password" name="password" placeholder="********" required style="border-radius: 10px;">
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+                        {
+                            <div class="alert alert-danger" role="alert">
+                                @ViewBag.ErrorMessage
+                            </div>
+                        }
+
+                        <button type="submit" class="btn btn-login w-100 text-white">
+                            Đăng nhập
+                        </button>
+                    </form>
+
+                    <div class="text-center my-3">
+                        <hr class="my-3">
+                        <p class="text-muted mb-2">Hoặc đăng nhập bằng</p>
+                        <button type="button" id="btnGoogleLogin" class="btn btn-outline-danger w-100" style="border-radius: 10px;">
+                            <i class="bi bi-google"></i> Đăng nhập với Google
+                        </button>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <a href="/Login/ForgotPassword" class="text-decoration-none" style="color:#3a7bd5;">Quên mật khẩu?</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Google Sign-In API -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <script>
+        // Khởi tạo Google Sign-In
+        window.onload = function () {
+            google.accounts.id.initialize({
+                client_id: '626895208528-kj9m540reg2huanf1mldvt9c8v75b9se.apps.googleusercontent.com', // ⚠️ THAY BẰNG CLIENT ID THẬT CỦA BẠN
+                callback: handleGoogleSignIn
+            });
+
+            // Hiển thị nút Google Sign-In
+            google.accounts.id.renderButton(
+                document.getElementById('btnGoogleLogin'),
+                { 
+                    theme: 'outline', 
+                    size: 'large',
+                    width: '100%',
+                    text: 'signin_with',
+                    locale: 'vi'
+                }
+            );
+        };
+
+        // Xử lý callback từ Google
+        function handleGoogleSignIn(response) {
+            try {
+                console.log('Google Sign-In Response received');
+                
+                // Kiểm tra response có hợp lệ không
+                if (!response || !response.credential) {
+                    alert('Lỗi: Không nhận được thông tin từ Google. Vui lòng thử lại.');
+                    return;
+                }
+
+                // Decode JWT token để lấy thông tin user
+                let payload;
+                try {
+                    const parts = response.credential.split('.');
+                    if (parts.length !== 3) {
+                        throw new Error('JWT token không hợp lệ');
+                    }
+                    payload = JSON.parse(atob(parts[1]));
+                    console.log('Decoded payload:', payload);
+                } catch (e) {
+                    console.error('Lỗi decode JWT:', e);
+                    alert('Lỗi: Không thể đọc thông tin từ Google. Vui lòng thử lại.');
+                    return;
+                }
+                
+                const googleId = payload.sub;
+                const email = payload.email;
+                const fullName = payload.name || '';
+                const avatarLink = payload.picture || '';
+
+                // Validate dữ liệu
+                if (!googleId || !email) {
+                    alert('Lỗi: Thiếu thông tin từ Google (ID hoặc Email).');
+                    return;
+                }
+
+                console.log('Sending to server:', { googleId, email, fullName, avatarLink });
+
+                // Gửi thông tin về server
+                // Sử dụng absolute URL để tránh lỗi routing
+                const baseUrl = window.location.protocol + '//' + window.location.host;
+                const callbackUrl = baseUrl + '/TaiKhoan/GoogleLoginCallback';
+                
+                // Loại bỏ khoảng trắng nếu có
+                const cleanUrl = callbackUrl.replace(/\s+/g, '');
+                
+                console.log('Sending AJAX request to:', cleanUrl);
+                console.log('Base URL:', baseUrl);
+                
+                $.ajax({
+                    url: cleanUrl,
+                    type: 'POST',
+                    contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
+                    data: {
+                        googleId: googleId,
+                        email: email,
+                        fullName: fullName,
+                        avatarLink: avatarLink
+                    },
+                    timeout: 30000, // 30 seconds timeout
+                    success: function (result) {
+                        console.log('Server Response:', result);
+                        
+                        if (result && result.success) {
+                            // Đăng nhập thành công
+                            console.log('Đăng nhập thành công, đang redirect...');
+                            
+                            // Lấy returnUrl từ query string nếu có
+                            const urlParams = new URLSearchParams(window.location.search);
+                            let returnUrl = urlParams.get('returnUrl');
+                            
+                            // Kiểm tra returnUrl có hợp lệ không (phải là relative URL)
+                            if (returnUrl && returnUrl.startsWith('/') && !returnUrl.startsWith('//')) {
+                                // URL hợp lệ - redirect về returnUrl
+                                console.log('Redirect to returnUrl:', returnUrl);
+                                window.location.href = returnUrl;
+                            } else if (returnUrl && !returnUrl.startsWith('http') && !returnUrl.startsWith('//')) {
+                                // Thêm dấu / nếu thiếu
+                                console.log('Redirect to:', '/' + returnUrl);
+                                window.location.href = '/' + returnUrl;
+                            } else {
+                                // Không có returnUrl → redirect về trang chủ
+                                console.log('Redirect to default: /Home/TrangChu');
+                                window.location.href = '/Home/TrangChu';
+                            }
+                        } else {
+                            const errorMsg = result && result.message ? result.message : 'Đăng nhập thất bại';
+                            console.error('Login failed:', errorMsg);
+                            alert('Lỗi: ' + errorMsg);
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('=== LỖI AJAX ===');
+                        console.error('Status:', status);
+                        console.error('Error:', error);
+                        console.error('Status Code:', xhr.status);
+                        console.error('Response Text:', xhr.responseText);
+                        console.error('Ready State:', xhr.readyState);
+                        
+                        let errorMessage = 'Có lỗi xảy ra khi đăng nhập.\n\n';
+                        
+                        // Xử lý các trường hợp lỗi khác nhau
+                        if (status === 'timeout') {
+                            errorMessage = 'Lỗi: Request timeout. Server không phản hồi trong 30 giây.\nVui lòng kiểm tra server có đang chạy không.';
+                        } else if (status === 'error' && xhr.status === 0) {
+                            errorMessage = 'Lỗi: Không thể kết nối đến server.\n\n';
+                            errorMessage += 'Có thể do:\n';
+                            errorMessage += '1. Server không đang chạy\n';
+                            errorMessage += '2. URL không đúng\n';
+                            errorMessage += '3. CORS issue\n';
+                            errorMessage += '4. Firewall/Network issue\n\n';
+                            errorMessage += 'URL đang gọi: ' + cleanUrl;
+                        } else if (xhr.status === 404) {
+                            errorMessage = 'Lỗi 404: Không tìm thấy endpoint.\nURL: ' + cleanUrl;
+                        } else if (xhr.status === 500) {
+                            errorMessage = 'Lỗi 500: Server error.\n';
+                            // Cố gắng parse error response
+                            try {
+                                const errorResponse = JSON.parse(xhr.responseText);
+                                if (errorResponse.message) {
+                                    errorMessage += errorResponse.message;
+                                }
+                            } catch (e) {
+                                if (xhr.responseText) {
+                                    errorMessage += xhr.responseText.substring(0, 200);
+                                }
+                            }
+                        } else {
+                            // Cố gắng parse error response
+                            try {
+                                const errorResponse = JSON.parse(xhr.responseText);
+                                if (errorResponse.message) {
+                                    errorMessage = errorResponse.message;
+                                } else {
+                                    errorMessage += 'Chi tiết: ' + JSON.stringify(errorResponse);
+                                }
+                            } catch (e) {
+                                // Nếu không parse được, hiển thị raw response
+                                if (xhr.responseText) {
+                                    const responsePreview = xhr.responseText.length > 500 
+                                        ? xhr.responseText.substring(0, 500) + '...' 
+                                        : xhr.responseText;
+                                    errorMessage += 'Chi tiết lỗi:\n' + responsePreview;
+                                } else {
+                                    errorMessage += 'Status Code: ' + xhr.status + '\n';
+                                    errorMessage += 'Error: ' + error + '\n';
+                                    errorMessage += 'Status: ' + status;
+                                }
+                            }
+                        }
+                        
+                        // Hiển thị alert với message chi tiết
+                        alert(errorMessage);
+                    }
+                });
+            } catch (e) {
+                console.error('Lỗi xử lý Google Sign-In:', e);
+                alert('Lỗi: ' + e.message);
+            }
+        }
+    </script>
+</body>
+</html>

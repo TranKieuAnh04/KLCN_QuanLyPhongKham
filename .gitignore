@@ -1,0 +1,14 @@
+# Ignore Visual Studio cache
+.vs/
+*.user
+*.suo
+
+# Ignore build output
+bin/
+obj/
+
+# NuGet packages
+packages/
+
+# Logs
+*.log

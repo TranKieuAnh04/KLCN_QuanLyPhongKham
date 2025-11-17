@@ -1,0 +1,268 @@
+﻿@{
+    ViewBag.Title = "Nhập thông tin bệnh nhân";
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+
+    var benhNhan = ViewBag.BenhNhan as QLPhongKham.Models.BENHNHAN;
+}
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    /* ========== STEP INDICATOR CHUẨN ========== */
+    .step-indicator {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 40px;
+        position: relative;
+        margin-top: 20px;
+    }
+
+        .step-indicator::before {
+            content: "";
+            position: absolute;
+            top: 23px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #e0e0e0;
+            z-index: 0;
+        }
+
+    .step {
+        text-align: center;
+        flex: 1;
+        position: relative;
+        z-index: 1;
+    }
+
+    .step-circle {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: #d6d6d6;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: auto;
+        font-weight: bold;
+        font-size: 18px;
+        position: relative;
+    }
+
+    .step.active .step-circle {
+        background: #007bff;
+    }
+
+    /* thanh xanh chạy theo - chỉ từ step trước đến step hiện tại */
+    /*.step-indicator::after {
+        content: "";
+        position: absolute;
+        top: 23px;
+        left: 24px;*/ /* Bắt đầu từ giữa step 1 (24px = 48px/2) */
+        /*width: 0;
+        height: 3px;
+        background: #007bff;
+        z-index: 0;
+        transition: width 0.5s ease;
+    }*/
+
+    /* Thanh xanh cho step 1 active - không có thanh */
+    /*.step-indicator.step1-active::after {
+        width: 0;
+    }*/
+
+    /* Thanh xanh cho step 2 active - từ giữa step 1 đến giữa step 2 */
+    /*.step-indicator.step2-active::after {
+        width: calc(33.333% - 24px);*/ /* 1/3 chiều rộng trừ đi nửa step circle */
+    /*}*/
+
+    /* Thanh xanh cho step 3 active - từ giữa step 1 đến giữa step 3 */
+    /*.step-indicator.step3-active::after {
+        width: calc(66.666% - 24px);*/ /* 2/3 chiều rộng trừ đi nửa step circle */
+    /*}*/
+
+     Các style khác giữ nguyên 
+    .card {
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+    }
+    .step-indicator::after {
+        content: "";
+        position: absolute;
+        top: 23px;
+        left: 0; /* bắt đầu từ đầu container */
+        width: 0;
+        height: 3px;
+        background: #007bff;
+        z-index: 0;
+        transition: width 0.5s ease;
+    }
+
+    .step-indicator.step1-active::after {
+        width: calc(100% / 3); /* 1 step */
+    }
+
+    .step-indicator.step2-active::after {
+        width: calc(2 * 100% / 3); /* 2 step */
+    }
+
+    .step-indicator.step3-active::after {
+        width: 100%; /* 3 step */
+    }
+
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+    .btn-primary {
+        background: linear-gradient(45deg, #007bff, #0056b3);
+        border: none;
+        border-radius: 25px;
+        padding: 10px 20px;
+    }
+
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #0056b3, #004085);
+        }
+
+    .form-select, .form-control {
+        border-radius: 10px;
+        border: 1px solid #ced4da;
+    }
+
+    .fade-in {
+        animation: fadeIn 0.5s;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+</style>
+
+<div class="container py-5">
+    <h2 class="text-center text-primary fw-bold mb-4">
+        <i class="bi bi-calendar-check"></i> Đặt lịch khám
+    </h2>
+
+    <!-- Step Indicator -->
+    <div class="step-indicator step3-active">
+        <div class="step" id="step1">
+            <div class="step-box">
+                <div class="step-circle">1</div>
+                <p class="mt-2 fw-bold">Chọn đơn vị & bác sĩ</p>
+            </div>
+        </div>
+
+        <div class="step" id="step2">
+            <div class="step-box">
+                <div class="step-circle">2</div>
+                <p class="mt-2 fw-bold">Chọn ngày & giờ</p>
+            </div>
+        </div>
+
+        <div class="step active" id="step3">
+            <div class="step-box">
+                <div class="step-circle">3</div>
+                <p class="mt-2 fw-bold">Thông tin bệnh nhân</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 3: Form nhập thông tin bệnh nhân -->
+    <form action="/Home/LuuDatLich" method="post" class="card shadow border-0 p-4 fade-in">
+        <h5 class="fw-bold text-primary mb-3">
+            <i class="bi bi-person-plus-fill"></i> Bước 3: Nhập thông tin bệnh nhân
+        </h5>
+
+        <input type="hidden" name="madonvi" value="@ViewBag.MADONVI" />
+        <input type="hidden" name="mabs" value="@ViewBag.MABS" />
+        <input type="hidden" name="ngay" value="@ViewBag.NgayKham" />
+        <input type="hidden" name="gio" value="@ViewBag.GioKham" />
+
+        @if (benhNhan != null)
+        {
+            <div class="alert alert-info mb-3">
+                <i class="bi bi-info-circle"></i> Thông tin bệnh nhân đã được điền sẵn. Bạn có thể chỉnh sửa nếu cần.
+            </div>
+        }
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Họ tên: (*)</label>
+                <input type="text" name="tenbn" class="form-control" value="@(benhNhan != null ? benhNhan.TENBN : "")" required />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Giới tính: (*)</label>
+                <select name="gioitinh" class="form-select" required>
+                    <option value="">-- Chọn giới tính --</option>
+                    <option value="Nam" @(benhNhan != null && benhNhan.GIOITINH == "Nam" ? "selected" : "")>Nam</option>
+                    <option value="Nữ" @(benhNhan != null && benhNhan.GIOITINH == "Nữ" ? "selected" : "")>Nữ</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Ngày sinh: (*)</label>
+                <input type="date" name="ngaysinh" class="form-control"
+                       value="@(benhNhan != null && benhNhan.NGAYSINH.HasValue ? benhNhan.NGAYSINH.Value.ToString("yyyy-MM-dd") : "")"
+                       required />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label class="form-label fw-bold">CCCD:</label>
+                <input type="text" name="cccd" class="form-control" value="@(benhNhan != null ? (benhNhan.CCCD ?? "") : "")" />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Địa chỉ:</label>
+                <input type="text" name="diachi" class="form-control" value="@(benhNhan != null ? (benhNhan.DIACHI ?? "") : "")" />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Thẻ BHYT:</label>
+                <input type="text" name="thebhyt" class="form-control" value="@(benhNhan != null ? (benhNhan.THEBHYT ?? "") : "")" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Số điện thoại: (*)</label>
+                <input type="text" name="sdt" class="form-control" value="@(benhNhan != null ? (benhNhan.SDT ?? "") : "")" required />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Email: (*)</label>
+                <input type="email" name="email" class="form-control" value="@(benhNhan != null ? (benhNhan.EMAIL ?? "") : "")" required />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-12">
+                <label class="form-label fw-bold">Triệu chứng (mô tả ngắn):</label>
+                <textarea name="trieuchung" class="form-control" rows="3" placeholder="Nhập triệu chứng bạn đang gặp...">@(ViewBag.TrieuChung != null ? ViewBag.TrieuChung : "")</textarea>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+            <a href="/Home/GioiThieu" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Trở lại
+            </a>
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-save2"></i> Hoàn tất đặt lịch
+            </button>
+        </div>
+    </form>
+</div>

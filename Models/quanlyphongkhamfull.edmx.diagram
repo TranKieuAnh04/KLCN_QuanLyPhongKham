@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="edd25989813944e198fe8d81f3fff595" Name="Diagram1" ZoomLevel="62">
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.BACSI" Width="1.5" PointX="3" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.BANGPHANCONG" Width="1.5" PointX="8.25" PointY="16" IsExpanded="true" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.BENHNHAN" Width="1.5" PointX="6" PointY="10.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.CT_DICHVU" Width="1.5" PointX="5.25" PointY="27" IsExpanded="true" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.CHITIET_LICHKHAM" Width="1.5" PointX="11.25" PointY="20.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.CHITIETCD" Width="1.5" PointX="12.75" PointY="12.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.CHITIETTOATHUOC" Width="1.5" PointX="12.75" PointY="25.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.DANHMUCDICHVU" Width="1.5" PointX="10.5" PointY="8.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.DANHMUCTHUOC" Width="1.5" PointX="10.5" PointY="29.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.DONVI" Width="1.5" PointX="0.75" PointY="16" IsExpanded="true" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.DONGIA_DICHVU" Width="1.5" PointX="12.75" PointY="8.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.DONGIA_THUOC" Width="1.5" PointX="12.75" PointY="29.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.HOADON" Width="1.5" PointX="13.5" PointY="18.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.LOAINHANVIEN" Width="1.5" PointX="3.75" PointY="12.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.MUCPHITIEPNHAN" Width="1.5" PointX="4.25" PointY="3.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.NHANVIEN" Width="1.5" PointX="6" PointY="14.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.PHIEUCHIDINH" Width="1.5" PointX="10.5" PointY="12" IsExpanded="true" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.PHIEUHENLICHKHAM" Width="1.5" PointX="8.25" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.PHIEUKHAMBENH" Width="1.5" PointX="8.25" PointY="20.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.PHONGKHAM" Width="1.5" PointX="3" PointY="27.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.QUYEN" Width="1.5" PointX="0.75" PointY="13.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.TAIKHOAN" Width="1.5" PointX="11.25" PointY="15.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.TOATHUOC" Width="1.5" PointX="10.5" PointY="25.375" IsExpanded="true" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__BACSI__MADONVI__239E4DCF" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__BACSI__MAQUYEN__22AA2996" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__BACSI__MATRUONGK__21B6055D" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__BANGPHANCO__MABS__74AE54BC" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__PHIEUHENLI__MABS__6FE99F9F" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__PHIEUKHAMB__MABS__4F7CD00D" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK_TK_BACSI" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__BANGPHANCO__MANV__73BA3083" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__CHITIET_LI__MABN__49C3F6B7" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__HOADON__MABN__656C112C" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__PHIEUHENLI__MABN__6EF57B66" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__PHIEUKHAMB__MABN__4E88ABD4" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__CT_DICHVU__MADV__4222D4EF" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__CT_DICHVU__MAPHO__4316F928" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__CHITIET_L__MAPHO__4AB81AF0" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__CHITIET_LI__MANV__4BAC3F29" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__HOADON__MAPTN__6754599E" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__CHITIETCD__MADV__628FA481" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__CHITIETCD__MAPCD__619B8048" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__CHITIETTO__MATHU__59063A47" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__CHITIETTOA__MATT__5812160E" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__DONGIA_DIC__MADV__3F466844" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__DONGIA_TH__MATHU__3A81B327" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__NHANVIEN__MADONV__300424B4" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__PHIEUHENL__MADON__70DDC3D8" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__HOADON__MANV__66603565" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__HOADON__MAPCD__68487DD7" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__HOADON__MATT__693CA210" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__NHANVIEN__MALOAI__2F10007B" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__NHANVIEN__MANVQL__2E1BDC42" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__NHANVIEN__MAQUYE__2D27B809" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK_TK_NHANVIEN" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__PHIEUCHIDI__MAPK__5EBF139D" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__TOATHUOC__MAPK__5535A963" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK_TK_QUYEN" ManuallyRouted="false" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.DONVI_PHONG" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.BANGNGHIPHEP" Width="1.5" PointX="15.25" PointY="14.875" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.CA_LAMVIEC" Width="1.5" PointX="6" PointY="21" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__BANGNGHIPH__MABS__797309D9" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__BANGPHANC__NGUOI__02084FDA" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__BANGNGHIPH__MANV__787EE5A0" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__BANGPHANC__MAPHO__00200768" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__BANGPHANCO__MACA__01142BA1" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__CHITIETCD__MACTD__6383C8BA" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.MUCBHYT1" Width="1.5" PointX="0.75" PointY="3.75" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.TAIKHOAN_BENHNHAN" Width="1.5" PointX="8.25" PointY="8" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__TAIKHOAN_B__MABN__07C12930" />
+        <EntityTypeShape EntityType="DA_QL_PHONGKHAM_FULLModel.DANHGIA" Width="1.5" PointX="15.75" PointY="11" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__DANHGIA__MABN__0D7A0286" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__DANHGIA__MAPCD__0F624AF8" />
+        <AssociationConnector Association="DA_QL_PHONGKHAM_FULLModel.FK__DANHGIA__MAPK__0E6E26BF" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

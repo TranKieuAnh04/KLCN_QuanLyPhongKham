@@ -1,0 +1,248 @@
+@model List<QLPhongKham.Models.PHIEUHENLICHKHAM>
+@{
+    ViewBag.Title = "Lịch hẹn đã đặt";
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch Hẹn Đã Đặt</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #0d6efd;
+            --primary-dark: #0b5ed7;
+            --border: #e5e7eb;
+            --card-bg: #ffffff;
+            --radius: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background: #f8f9fa;
+            padding-bottom: 50px;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            padding: 15px 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-body p {
+            margin-bottom: 12px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .card-body strong {
+            color: #555;
+            min-width: 100px;
+            display: inline-block;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .status-cho-kham {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-da-kham {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-da-huy {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .empty-state i {
+            font-size: 80px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .empty-state p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: #fff;
+            text-decoration: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h2>
+            <i class="fas fa-calendar-check"></i> Lịch Hẹn Đã Đặt
+        </h2>
+
+        <div class="card-container">
+            @if (ViewBag.HasMABN == false)
+            {
+                <!-- Chưa có MABN - Hiển thị thông báo -->
+                <div class="empty-state">
+                    <i class="fas fa-info-circle"></i>
+                    <h3>Chưa có lịch hẹn</h3>
+                    <p>@ViewBag.Message</p>
+                    <a href="/Home/DatLichKham" class="btn">
+                        <i class="fas fa-calendar-plus"></i> Đặt lịch hẹn ngay
+                    </a>
+                </div>
+            }
+            else if (Model == null || Model.Count == 0)
+            {
+                <!-- Có MABN nhưng chưa có lịch hẹn -->
+                <div class="empty-state">
+                    <i class="fas fa-calendar-times"></i>
+                    <h3>Chưa có lịch hẹn nào</h3>
+                    <p>Bạn chưa có lịch hẹn nào. Vui lòng đặt lịch khám để bắt đầu.</p>
+                    <a href="/Home/DatLichKham" class="btn">
+                        <i class="fas fa-calendar-plus"></i> Đặt lịch hẹn ngay
+                    </a>
+                </div>
+            }
+            else
+            {
+                <!-- Hiển thị danh sách lịch hẹn -->
+                foreach (var hen in Model)
+                {
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-calendar-alt"></i>
+                            @if (hen.NGAYGIOKHAM.HasValue)
+                            {
+                                <span>@hen.NGAYGIOKHAM.Value.ToString("dd/MM/yyyy HH:mm")</span>
+                            }
+                            else
+                            {
+                                <span>Chưa xác định</span>
+                            }
+                        </div>
+                        <div class="card-body">
+                            <p>
+                                <strong>Mã đăng ký:</strong> @hen.MADK
+                            </p>
+                            <p>
+                                <strong>Bác sĩ:</strong> @(hen.BACSI != null ? hen.BACSI.TENBS : "Chưa xác định")
+                            </p>
+                            <p>
+                                <strong>Đơn vị:</strong> @(hen.DONVI != null ? hen.DONVI.TENDONVI : "Chưa xác định")
+                            </p>
+                            @if (!string.IsNullOrEmpty(hen.TRIEUCHUNG))
+                            {
+                                <p>
+                                    <strong>Triệu chứng:</strong> @hen.TRIEUCHUNG
+                                </p>
+                            }
+                            <p>
+                                <strong>Trạng thái:</strong>
+                                @{
+                                    var trangThai = hen.TRANGTHAI ?? "Chờ khám";
+                                    var statusClass = trangThai == "Đã khám" ? "status-da-kham" 
+                                        : trangThai == "Đã hủy" ? "status-da-huy" 
+                                        : "status-cho-kham";
+                                }
+                                <span class="status-badge @statusClass">@trangThai</span>
+                            </p>
+                            @if (hen.NGAYGIODK.HasValue)
+                            {
+                                <p>
+                                    <strong>Ngày đăng ký:</strong> @hen.NGAYGIODK.Value.ToString("dd/MM/yyyy HH:mm")
+                                </p>
+                            }
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </main>
+</body>
+</html>
+

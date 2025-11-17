@@ -1,0 +1,224 @@
+﻿@*@{
+        ViewBag.Title = "Sliders";
+    }
+
+    <h2>Sliders</h2>*@
+@{
+    ViewBag.Title = "Trang chủ";
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+}
+
+<div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="true">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="3" aria-label="Slide 4"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="4" aria-label="Slide 5"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="5" aria-label="Slide 6"></button>
+
+    </div>
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="~/Images/Banner/banner1.jpg" class="d-block w-100">
+
+        </div>
+        <div class="carousel-item">
+            <img src="~/Images/Banner/banner2.jpg" class="d-block w-100" style="height:500px; object-fit:cover;">
+        </div>
+
+        <div class="carousel-item">
+            <img src="~/Images/Banner/banner3.jpg" class="d-block w-100" style="height:500px; object-fit:cover;">
+        </div>
+        <div class="carousel-item">
+            <img src="~/Images/Banner/banner4.jpg" class="d-block w-100" style="height:500px; object-fit:cover;">
+        </div>
+        <div class="carousel-item">
+            <img src="~/Images/Banner/banner5.jpg" class="d-block w-100" style="height:500px; object-fit:cover;">
+        </div>
+        <div class="carousel-item">
+            <img src="~/Images/Banner/banner6.jpg" class="d-block w-100" style="height:500px; object-fit:cover;">
+        </div>
+
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+
+<div class="row g-0 bg-light position-relative">
+    <div class="container">
+        <div class="row align-items-center">
+            <!-- Bên trái: Hình ảnh bác sĩ -->
+            <div class="col-md-5 mb-4 mb-md-0 p-md-4">
+                <img src="~/Images/Banner/hinh2.jpg" class="w-100" width="70" height="400">
+            </div>
+
+            <!-- Bên phải: Thông tin -->
+            <div class="col-md-7">
+                <h4 class="text-primary fw-bold mb-2">BỆNH VIỆN TAI MŨI HỌNG SÀI GÒN – PHÒNG KHÁM ĐA KHOA QUỐC TẾ SÀI GÒN</h4>
+                <h4 class="text-muted mb-4">Vì Khách hàng tin tưởng ở Chúng tôi</h4>
+
+                <div class="row text-center">
+                    <div class="col-6 col-md-3 mb-4">
+                        <i class="bi bi-building fs-1 text-primary"></i>
+                        <h5 class="mt-2 fw-bold">4 Cơ Sở</h5>
+                        <p class="text-muted mb-0">Bệnh Viện – Phòng Khám</p>
+                    </div>
+
+                    <div class="col-6 col-md-3 mb-4">
+                        <i class="bi bi-briefcase fs-1 text-primary"></i>
+                        <h5 class="mt-2 fw-bold">17 Năm</h5>
+                        <p class="text-muted mb-0">Kinh Nghiệm Hoạt Động</p>
+                    </div>
+
+                    <div class="col-6 col-md-3 mb-4">
+                        <i class="bi bi-person-badge fs-1 text-primary"></i>
+                        <h5 class="mt-2 fw-bold">Hơn 80</h5>
+                        <p class="text-muted mb-0">Bác Sĩ – Chuyên Gia</p>
+                    </div>
+
+                    <div class="col-6 col-md-3 mb-4">
+                        <i class="bi bi-star fs-1 text-primary"></i>
+                        <h5 class="mt-2 fw-bold">Hạng 8/46</h5>
+                        <p class="text-muted mb-0">BV Tư Nhân TP.HCM</p>
+                    </div>
+
+                    <div class="col-6 col-md-3 mb-4">
+                        <i class="bi bi-hand-thumbs-up fs-1 text-primary"></i>
+                        <h5 class="mt-2 fw-bold">1.783.696+</h5>
+                        <p class="text-muted mb-0">Khách Hàng Tin Tưởng</p>
+                    </div>
+
+                    <div class="col-6 col-md-3 mb-4">
+                        <i class="bi bi-activity fs-1 text-primary"></i>
+                        <h5 class="mt-2 fw-bold">42.290 Ca</h5>
+                        <p class="text-muted mb-0">Phẫu Thuật Thành Công</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+@*<div class="container-fluid ">*@
+<div class="p-5 my-4 bg-light rounded-3 text-primary">
+    <img src="https://hn.medcare.vn/wp-content/uploads/sites/4/2022/03/Banner-hang-muc-tiem-chung-2048x693.jpg" class="w-100" width="80" height="450">
+    <h1 class="text-primary">GIỚI THIỆU VỀ NHI KHOA </h1>
+    <p class="lead text-black" style="font-size:18px">
+        Hệ thống phòng khám Tai Mũi Họng cung cấp đầy đủ các loại vaccine, các loại thuốc, các dịch vụ dành cho trẻ em từ 0 -15 tuổi.
+
+        Phòng khám Tai Mũi Họng là đơn vị đầu tiên cung cấp dịch vụ dành riêng cho nhi khoa, với hệ thống phòng khám quy mô lớn nhất TP. HCM.
+    </p>
+    <p><a href="/home/NhiKhoa" target="_blank" class="btn btn-success btn-lg">Xem tiếp..</a></p>
+</div>
+
+@*<div id="bacsi" class="p-5 my-4 bg-primary rounded-3 text-light">
+
+        <div class="container">
+            <div class="box">
+                <img src="https://img.medlatec.vn/ImagePath/imagesDoctor/20191203/20191203_bac%20si.png">
+                <span>Nguyễn Thạch Thảo</span>
+            </div>
+            <div class="box">
+                <img src="https://watermark.lovepik.com/photo/20211201/large/lovepik-male-doctor-image-picture_501367339.jpg">
+                <span>Lê Quốc Hùng</span>
+            </div>
+            <div class="box">
+                <img src="https://www.fvhospital.com/wp-content/uploads/2018/03/dr-vo-trieu-dat-2020.jpg">
+
+                <span>Võ Triệu Đạt</span>
+            </div>
+            <div class="box">
+                <img src="https://benhvien22-12.com/wp-content/uploads/2022/06/daa486b9c8b70be952a6.jpg">
+                <span>Bùi Đặng Hồng Ngọc</span>
+            </div>
+        </div>
+        <h1 class="text-light">ĐỘI NGŨ BÁC SĨ CỦA CHÚNG TÔI</h1>
+        <p class="lead" style="font-size:18px">Đội ngũ bác sĩ chuyên khoa nhi giàu kinh nghiệm với thâm niên trung bình từ 7 năm. Các Bác sĩ đều đã và đang trực tiếp làm việc và khám bệnh tại các chuyên khoa của Bệnh viên Nhi Đồng 1, 2 và Thành Phố. Tinh thần yêu thương và chăm sóc bệnh nhi luôn là tiêu chí hàng đầu của đội ngũ Bác sĩ 315.</p>
+        <p><a href="/home/BacSi" target="_blank" class="btn btn-success btn-lg">Xem tiếp..</a></p>
+    </div>*@
+
+<div class="row">
+    <div class="col-md-4 ">
+        <img src="https://bachahospital.com/uploads/1642169728475-bac-si-khoa-c%C4%91ha.png" class="w-100" width="50" height="400">
+        <h2 class="text-primary" style="font-family:Arial">CHUYÊN NGÀNH - DỊCH VỤ</h2>
+        <p>Các gói chuyên ngành-dịch vụ khám bệnh luôn được đặt ưu tiên hàng đầu về chất lượng.</p>
+        <p><a href="/home/ChuyenNganhVaDichVu" target="_blank" class="btn btn-success">Xem tiếp &raquo;</a></p>
+    </div>
+    <div class="col-md-4 ">
+        <img src="https://suckhoe123.vn/uploads/suc-khoe/2021_05/20200203_084542_462349_sieu-am-vu.max-1800x1800.jpg" class="w-100" width="50" height="400">
+        <h2 class="text-primary" style="font-family:Arial">SIÊU ÂM</h2>
+        <p>Siêu âm cũng là một ngành thế mạnh của phòng khám Tai Mũi Họng với nhiều bác sĩ có nhiều kinh nghiệm đang làm việc tại đây.</p>
+        <p><a href="/home/SieuAm" target="_blank" class="btn btn-success">Xem tiếp &raquo;</a></p>
+    </div>
+    <div class="col-md-4 ">
+        <img src="https://baocantho.com.vn/image/fckeditor/upload/2018/20180626/images/kienquoc2.jpg" class="w-100" width="50" height="400">
+        <h2 class="text-primary" style="font-family:Arial">CHỤP X QUANG</h2>
+        <p>Chụp X quang cũng là một ngành không thể thiếu tại phòng khám Tai Mũi Họng, với nhiều bác sĩ có kinh nghiệm trong lĩnh vực này.</p>
+        <p><a href="/home/ChupXQuang" target="_blank" class="btn btn-success">Xem tiếp &raquo;</a></p>
+    </div>
+</div>
+
+<div class="p-5 my-4 bg-light rounded-3">
+    <h1>CÂU HỎI THƯỜNG GẶP</h1>
+    <p class="lead">
+        <div class="accordion accordion-flush" id="accordionFlushExample">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="flush-headingOne" style="font-family:Arial">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+                        Chi phí khám bệnh tại phòng khám Tai Mũi Họng là bao nhiêu?
+                    </button>
+                </h2>
+                <div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
+                    <div class="accordion-body" style="font-family:Arial">Chi phí cho 1 lần khám bệnh là 200.000đ/lần (không bao gồm thuốc) và miễn phí khám bệnh cho lần tái khám kế tiếp theo chỉ định của Bác Sĩ.</div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="flush-headingTwo" style="font-family:Arial">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
+                        Phòng khám Tai Mũi Họng có những dịch vụ gì?
+                    </button>
+                </h2>
+                <div id="flush-collapseTwo" class="accordion-collapse collapse" aria-labelledby="flush-headingTwo" data-bs-parent="#accordionFlushExample">
+                    <div class="accordion-body" style="font-family:Arial">Quý Phụ Huynh vui lòng tham khảo thêm tại mục CÁC GÓI KHÁM BỆNH ở trên. Ngoài ra, Hệ thống Phòng khám Tai Mũi Họng cũng có dịch vụ xét nghiệm và quầy thuốc trong khuôn viên của phòng khám.</div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="flush-headingThree" style="font-family:Arial">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
+                        Quy trình khám bệnh tại phòng khám Tai Mũi Họng?
+                    </button>
+                </h2>
+                <div id="flush-collapseThree" class="accordion-collapse collapse" aria-labelledby="flush-headingThree" data-bs-parent="#accordionFlushExample">
+                    <div class="accordion-body" style="font-family:Arial">Quý Phụ Huynh đưa bé đến Phòng khám, lấy số thứ tự chờ tới lượt khám (hoặc gọi tới Hotline để đặt lịch khám). Sau khi khám bệnh, bé sẽ được các điều dưỡng trực tiếp tư vấn chăm sóc sức khỏe, dinh dưỡng và tái khám theo chỉ định của Bác Sĩ.</div>
+                </div>
+            </div>
+
+        </div>
+
+    </p>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+

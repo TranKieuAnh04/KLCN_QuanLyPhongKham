@@ -1,0 +1,995 @@
+﻿@{
+    ViewBag.Title = "Đặt lịch khám & Nhập thông tin bệnh nhân";
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+
+    var benhNhan = ViewBag.BenhNhan as QLPhongKham.Models.BENHNHAN;
+}
+
+
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    /* ========== STEP INDICATOR CHUẨN ========== */
+    .step-indicator {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 40px;
+        position: relative;
+        margin-top: 20px;
+    }
+
+        .step-indicator::before {
+            content: "";
+            position: absolute;
+            top: 23px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #e0e0e0;
+            z-index: 0;
+        }
+
+    .step {
+        text-align: center;
+        flex: 1;
+        position: relative;
+        z-index: 1;
+    }
+
+    .step-circle {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: #d6d6d6;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: auto;
+        font-weight: bold;
+        font-size: 18px;
+        position: relative;
+    }
+
+    .step.active .step-circle {
+        background: #007bff;
+    }
+
+    .step-indicator::after {
+        content: "";
+        position: absolute;
+        top: 23px;
+        left: 0; /* bắt đầu từ đầu container */
+        width: 0;
+        height: 3px;
+        background: #007bff;
+        z-index: 0;
+        transition: width 0.5s ease;
+    }
+
+    .step-indicator.step1-active::after {
+        width: calc(100% / 3); /* 1 step */
+    }
+
+    .step-indicator.step2-active::after {
+        width: calc(2 * 100% / 3); /* 2 step */
+    }
+
+    .step-indicator.step3-active::after {
+        width: 100%; /* 3 step */
+    }
+
+
+
+    /* Các style khác giữ nguyên */
+    .card {
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+    .btn-primary {
+        background: linear-gradient(45deg, #007bff, #0056b3);
+        border: none;
+        border-radius: 25px;
+        padding: 10px 20px;
+    }
+
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #0056b3, #004085);
+        }
+
+    .form-select, .form-control {
+        border-radius: 10px;
+        border: 1px solid #ced4da;
+    }
+
+    .doctor-img {
+        border: 3px solid #007bff;
+    }
+
+    .time-slot {
+        background: #e3f2fd;
+        border-radius: 10px;
+        padding: 8px 12px;
+        margin: 5px;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+        .time-slot:hover, .time-slot.selected {
+            background: #007bff;
+            color: white;
+        }
+
+    .fade-in {
+        animation: fadeIn 0.5s;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+    .time-slot-disabled {
+        background: #ddd !important;
+        cursor: not-allowed;
+        color: #999;
+    }
+
+    /* ========== STEP HEADERS STYLING ========== */
+    .step1-header,
+    .step2-header,
+    .step3-header {
+        text-align: left;
+        margin-bottom: 30px;
+        margin-top: 30px;
+        padding: 0 15px;
+    }
+
+    .step1-title,
+    .step2-title,
+    .step3-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #2563eb;
+        margin: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 20px 30px;
+        background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+        border-radius: 15px;
+        border-left: 4px solid #2563eb;
+    }
+
+    .doctor-info-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 35px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        margin-bottom: 25px;
+        border: 1px solid #e5e7eb;
+    }
+
+    .doctor-info-content {
+        display: flex;
+        gap: 35px;
+        align-items: flex-start;
+    }
+
+    .doctor-avatar-section {
+        flex-shrink: 0;
+    }
+
+    .avatar-wrapper {
+        position: relative;
+        display: inline-block;
+    }
+
+    .doctor-avatar-img {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 5px solid #ffffff;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        transition: transform 0.3s ease;
+    }
+
+    .doctor-avatar-img:hover {
+        transform: scale(1.05);
+    }
+
+    .avatar-border {
+        position: absolute;
+        top: -5px;
+        left: -5px;
+        right: -5px;
+        bottom: -5px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #2563eb 0%, #10b981 100%);
+        z-index: -1;
+        opacity: 0.3;
+        animation: pulse-border 2s infinite;
+    }
+
+    @@keyframes pulse-border {
+        0%, 100% {
+            transform: scale(1);
+            opacity: 0.3;
+        }
+        50% {
+            transform: scale(1.05);
+            opacity: 0.2;
+        }
+    }
+
+    .doctor-details-section {
+        flex: 1;
+    }
+
+    .doctor-name-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 25px;
+        background: linear-gradient(135deg, #2563eb 0%, #10b981 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .doctor-info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px;
+        background: #f9fafb;
+        border-radius: 12px;
+        border: 2px solid #e5e7eb;
+        transition: all 0.3s ease;
+    }
+
+    .info-item:hover {
+        border-color: #2563eb;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+    }
+
+    .info-icon {
+        font-size: 1.5rem;
+        color: #2563eb;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(37, 99, 235, 0.1);
+        border-radius: 10px;
+        flex-shrink: 0;
+    }
+
+    .info-content {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .info-label {
+        font-size: 0.85rem;
+        color: #6b7280;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .info-value {
+        font-size: 1rem;
+        color: #1f2937;
+        font-weight: 600;
+    }
+
+    .doctor-description {
+        margin-top: 25px;
+        padding: 20px;
+        background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(16, 185, 129, 0.05) 100%);
+        border-radius: 12px;
+        border-left: 4px solid #2563eb;
+        position: relative;
+    }
+
+    .quote-icon {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        font-size: 1.5rem;
+        color: #2563eb;
+        opacity: 0.3;
+    }
+
+    .description-text {
+        font-size: 1.05rem;
+        line-height: 1.8;
+        color: #1f2937;
+        margin: 0;
+        padding-left: 30px;
+    }
+
+    .schedule-selection-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 35px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e5e7eb;
+    }
+
+    .schedule-header {
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #e5e7eb;
+    }
+
+    .schedule-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #1f2937;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .schedule-title i {
+        color: #2563eb;
+    }
+
+    .schedule-content {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .date-selection-section {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .date-label {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #1f2937;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .date-label i {
+        color: #2563eb;
+    }
+
+    .date-input-wrapper {
+        position: relative;
+        max-width: 400px;
+    }
+
+    .date-picker-input {
+        width: 100%;
+        padding: 15px 50px 15px 20px;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: #ffffff;
+        cursor: pointer;
+    }
+
+    .date-picker-input:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .date-picker-icon {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #2563eb;
+        font-size: 1.2rem;
+        pointer-events: none;
+    }
+
+    .time-selection-section {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .time-label {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #1f2937;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .time-label i {
+        color: #2563eb;
+    }
+
+    .time-slots-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .time-slot {
+        padding: 12px 24px;
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        background: #ffffff;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 600;
+        color: #1f2937;
+        font-size: 0.95rem;
+    }
+
+    .time-slot:hover {
+        border-color: #2563eb;
+        background: rgba(37, 99, 235, 0.05);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+    }
+
+    .time-slot.selected {
+        background: linear-gradient(135deg, #2563eb 0%, #10b981 100%);
+        color: #ffffff;
+        border-color: transparent;
+        box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    }
+
+    @@media (max-width: 768px) {
+        .doctor-info-content {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .doctor-info-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .doctor-name-title {
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        .date-input-wrapper {
+            max-width: 100%;
+        }
+    }
+
+</style>
+
+<div class="container py-5">
+    <h2 class="text-center text-primary fw-bold mb-4">
+        <i class="bi bi-calendar-check"></i> Đặt lịch khám
+    </h2>
+
+    <!-- Step Indicator -->
+    <div class="step-indicator step1-active">
+        <div class="step active" id="step1">
+            <div class="step-box">
+                <div class="step-circle">1</div>
+                <p class="mt-2 fw-bold">Chọn đơn vị & bác sĩ</p>
+            </div>
+        </div>
+
+        <div class="step" id="step2">
+            <div class="step-box">
+                <div class="step-circle">2</div>
+                <p class="mt-2 fw-bold">Xem chi tiết bác sĩ</p>
+            </div>
+        </div>
+
+        <div class="step" id="step3">
+            <div class="step-box">
+                <div class="step-circle">3</div>
+                <p class="mt-2 fw-bold">Thông tin bệnh nhân</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- STEP 1 -->
+    <div class="fade-in">
+        <div class="step1-header mb-4">
+            <h5 class="step1-title">
+                <i class="bi bi-hospital"></i> Bước 1: Chọn đơn vị và bác sĩ
+            </h5>
+        </div>
+        <div class="card shadow border-0 p-4 mb-4">
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">
+                        <i class="bi bi-building"></i> Chọn đơn vị (khoa):
+                    </label>
+                    @Html.DropDownList("DonViList", (SelectList)ViewBag.DonViList,
+                    "-- Chọn đơn vị --", new { @class = "form-select", id = "cboDonVi" })
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">
+                        <i class="bi bi-person-circle"></i> Chọn bác sĩ:
+                    </label>
+                    @Html.DropDownList("BacSiList", (SelectList)ViewBag.BacSiList,
+                    "-- Chọn bác sĩ --", new { @class = "form-select", id = "cboBacSi" })
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 2: Thông tin bác sĩ + lịch làm việc -->
+    <div id="bacSiDetail" class="fade-in" style="display:none;">
+        <div class="step2-header mb-4">
+            <h5 class="step2-title">
+                <i class="bi bi-info-circle"></i> Bước 2: Chi tiết bác sĩ & lịch làm việc
+            </h5>
+        </div>
+
+        <!-- Thông tin bác sĩ -->
+        <div class="doctor-info-card mb-4">
+            <div class="doctor-info-content">
+                <div class="doctor-avatar-section">
+                    <div class="avatar-wrapper">
+                        <img id="bsImage" src="" alt="Ảnh bác sĩ"
+                             onerror="this.src='https://via.placeholder.com/200?text=BS'; this.onerror=null;"
+                             class="doctor-avatar-img" />
+                        <div class="avatar-border"></div>
+                    </div>
+                </div>
+                <div class="doctor-details-section">
+                    <h3 id="bsName" class="doctor-name-title"></h3>
+                    <div class="doctor-info-grid">
+                        <div class="info-item">
+                            <i class="fas fa-venus-mars info-icon"></i>
+                            <div class="info-content">
+                                <span class="info-label">Giới tính</span>
+                                <span id="bsGender" class="info-value"></span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-hospital info-icon"></i>
+                            <div class="info-content">
+                                <span class="info-label">Khoa</span>
+                                <span id="bsKhoa" class="info-value"></span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-envelope info-icon"></i>
+                            <div class="info-content">
+                                <span class="info-label">Email</span>
+                                <span id="bsEmail" class="info-value"></span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-phone info-icon"></i>
+                            <div class="info-content">
+                                <span class="info-label">Số điện thoại</span>
+                                <span id="bsPhone" class="info-value"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="doctor-description" id="bsDescContainer" style="display:none;">
+                        <i class="fas fa-quote-left quote-icon"></i>
+                        <p id="bsDesc" class="description-text"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lịch làm việc -->
+        <div class="schedule-selection-card">
+            <div class="schedule-header">
+                <h6 class="schedule-title">
+                    <i class="fas fa-calendar-alt"></i> Chọn ngày và giờ khám
+                </h6>
+            </div>
+            <div class="schedule-content">
+                <div class="date-selection-section">
+                    <label class="date-label">
+                        <i class="fas fa-calendar-day"></i> Chọn ngày khám
+                    </label>
+                    <div class="date-input-wrapper">
+                        <input type="text" id="ngayLamViecPicker" class="date-picker-input" readonly />
+                        <i class="fas fa-calendar-alt date-picker-icon"></i>
+                    </div>
+                </div>
+
+                <div id="khungGioSection" class="time-selection-section" style="display:none;">
+                    <label class="time-label">
+                        <i class="fas fa-clock"></i> Chọn giờ khám
+                    </label>
+                    <div id="khungGioContainer" class="time-slots-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 3: Ngày giờ & thông tin bệnh nhân -->
+    <!-- FORM NHẬP THÔNG TIN BỆNH NHÂN -->
+    <div id="formBenhNhanWrapper" class="fade-in" style="display:none;">
+        <div class="step3-header mb-4">
+            <h5 class="step3-title">
+                <i class="bi bi-person-plus-fill"></i> Bước 3: Nhập thông tin bệnh nhân
+            </h5>
+        </div>
+        <form id="formBenhNhan" action="/Home/LuuDatLich" method="post" class="card shadow border-0 p-4 mb-4">
+
+            <input type="hidden" name="madonvi" id="formMadonvi" />
+            <input type="hidden" name="mabs" id="formMabs" />
+            <input type="hidden" name="ngay" id="formNgay" />
+            <input type="hidden" name="gio" id="formGio" />
+
+            @if (benhNhan != null)
+            {
+                <div class="alert alert-info mb-3">
+                    <i class="bi bi-info-circle"></i> Thông tin bệnh nhân đã được điền sẵn. Bạn có thể chỉnh sửa nếu cần.
+                </div>
+            }
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Họ tên: (*)</label>
+                    <input type="text" name="tenbn" class="form-control" value="@(benhNhan != null ? benhNhan.TENBN : "")" required />
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Giới tính: (*)</label>
+                    <select name="gioitinh" class="form-select" required>
+                        <option value="">-- Chọn giới tính --</option>
+                        <option value="Nam" @(benhNhan != null && benhNhan.GIOITINH == "Nam" ? "selected" : "")>Nam</option>
+                        <option value="Nữ" @(benhNhan != null && benhNhan.GIOITINH == "Nữ" ? "selected" : "")>Nữ</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Ngày sinh: (*)</label>
+                    <input type="date" name="ngaysinh" class="form-control"
+                           value="@(benhNhan != null && benhNhan.NGAYSINH.HasValue ? benhNhan.NGAYSINH.Value.ToString("yyyy-MM-dd") : "")"
+                           required />
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">CCCD:</label>
+                    <input type="text" name="cccd" class="form-control" value="@(benhNhan != null ? (benhNhan.CCCD ?? "") : "")" />
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Địa chỉ:</label>
+                    <input type="text" name="diachi" class="form-control" value="@(benhNhan != null ? (benhNhan.DIACHI ?? "") : "")" />
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Thẻ BHYT:</label>
+                    <input type="text" name="thebhyt" class="form-control" value="@(benhNhan != null ? (benhNhan.THEBHYT ?? "") : "")" />
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Số điện thoại: (*)</label>
+                    <input type="text" name="sdt" class="form-control" value="@(benhNhan != null ? (benhNhan.SDT ?? "") : "")" required />
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Email: (*)</label>
+                    <input type="email" name="email" class="form-control" value="@(benhNhan != null ? (benhNhan.EMAIL ?? "") : "")" required />
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-12">
+                    <label class="form-label fw-bold">Triệu chứng (mô tả ngắn):</label>
+                    <textarea name="trieuchung" class="form-control" rows="3" placeholder="Nhập triệu chứng bạn đang gặp...">@(ViewBag.TrieuChung != null ? ViewBag.TrieuChung : "")</textarea>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <a href="/Home/TrangChu" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Trở lại
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save2"></i> Hoàn tất
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        /* --- GIỮ NGUYÊN JS CỦA BẠN – FULL HOẠT ĐỘNG --- */
+
+        $("#cboDonVi").change(function () {
+            var madonvi = $(this).val();
+            $("#cboBacSi").empty();
+            $("#bacSiDetail").hide();
+            $("#lichKhamSection").hide();
+            $("#formBenhNhanWrapper").hide();
+            $("#step2, #step3").removeClass("active");
+            $(".step-indicator").removeClass("step2-active step3-active").addClass("step1-active");
+
+            if (madonvi) {
+                $.getJSON('/Home/GetBacSiByDonVi', { madonvi: madonvi }, function (data) {
+                    $("#cboBacSi").append('<option value="">-- Chọn bác sĩ --</option>');
+                    $.each(data, function (i, bs) {
+                        $("#cboBacSi").append(`<option value="${bs.MABS}">${bs.TENBS}</option>`);
+                    });
+                });
+            }
+        });
+
+        let lichLamViec = [];
+
+        $("#cboBacSi").change(function () {
+            var mabs = $(this).val();
+            $("#lichKhamSection").hide();
+            $("#formBenhNhanWrapper").hide();
+            $("#step3").removeClass("active");
+            $(".step-indicator").removeClass("step3-active");
+
+            if (mabs) {
+                $.getJSON('/Home/GetChiTietBacSi', { mabs: mabs }, function (bs) {
+                    if (bs) {
+                        $("#bacSiDetail").show();
+                        $("#bsName").text(bs.TENBS);
+                        $("#bsGender").text(bs.GIOITINH);
+                        $("#bsKhoa").text(bs.Khoa);
+                        $("#bsEmail").text(bs.EMAIL);
+                        $("#bsPhone").text(bs.SDT);
+                        // ⭐ Hiển thị mô tả nếu có
+                        if (bs.MOTA && bs.MOTA.trim() !== "") {
+                            $("#bsDesc").text(bs.MOTA);
+                            $("#bsDescContainer").show();
+                        } else {
+                            $("#bsDescContainer").hide();
+                        }
+                        // ⭐ Sử dụng MABS từ parameter thay vì HINHANH
+                        $("#bsImage").attr("src", "/Images/BacSi/" + mabs + ".jpg");
+
+                        $("#step2").addClass("active");
+                        $(".step-indicator").removeClass("step1-active step3-active").addClass("step2-active");
+                    }
+                });
+
+
+                $.getJSON('/Home/GetNgayLamViec', { mabs: mabs }, function (days) {
+                    lichLamViec = days.map(d => {
+                        const dateObj = new Date(d);
+                        return $.datepicker.formatDate('yy-mm-dd', dateObj); // chuẩn hóa
+                    });
+
+                    $("#lichKhamSection").show();
+                    $("#step2").addClass("active");
+                    $(".step-indicator").removeClass("step1-active step3-active").addClass("step2-active");
+
+                    // destroy nếu đã có datepicker cũ
+                    if ($("#ngayLamViecPicker").hasClass('hasDatepicker')) {
+                        $("#ngayLamViecPicker").datepicker("destroy");
+                    }
+
+                    $("#ngayLamViecPicker").datepicker({
+                        dateFormat: 'yy-mm-dd',
+                        beforeShowDay: function (date) {
+                            const d = $.datepicker.formatDate('yy-mm-dd', date);
+                            if (lichLamViec.includes(d)) {
+                                return [true, "", "Có lịch khám"];
+                            } else {
+                                return [false, "", "Không có lịch khám"];
+                            }
+                        },
+                        onSelect: function (dateText) {
+                            loadKhungGio(mabs, dateText);
+                        }
+                    });
+                });
+
+            }
+        });
+
+        //function loadKhungGio(mabs, ngay) {
+        //    $.getJSON('/Home/GetCaLamViec', { mabs: mabs, ngay: ngay }, function (cas) {
+        //        let html = "";
+
+        //        if (cas.includes("SANG")) {
+        //            const sang = ["07:00", "07:30", "08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00"];
+        //            html += "<h6 class='text-success fw-bold'>Ca sáng:</h6><div class='d-flex flex-wrap gap-2'>";
+        //            sang.forEach(g => html += `<div class="time-slot" data-gio="${g}">${g}</div>`);
+        //            html += "</div>";
+        //        }
+
+        //        if (cas.includes("CHIEU")) {
+        //            const chieu = ["13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00"];
+        //            html += "<h6 class='text-primary fw-bold mt-3'>Ca chiều:</h6><div class='d-flex flex-wrap gap-2'>";
+        //            chieu.forEach(g => html += `<div class="time-slot" data-gio="${g}">${g}</div>`);
+        //            html += "</div>";
+        //        }
+
+        //        $("#khungGioContainer").html(html);
+        //        $("#khungGioSection").show();
+
+        //        $(".time-slot").click(function () {
+        //            $(".time-slot").removeClass("selected");
+        //            $(this).addClass("selected");
+
+        //            // Lấy thông tin để submit form
+        //            const gioChon = $(this).data("gio");
+        //            $("#formMadonvi").val($("#cboDonVi").val());
+        //            $("#formMabs").val(mabs);
+        //            $("#formNgay").val($("#ngayLamViecPicker").val());
+        //            $("#formGio").val(gioChon);
+
+        //            // Hiển thị form và active step 3
+        //            $("#formBenhNhan").show();
+        //            $("#step3").addClass("active");
+        //            $(".step-indicator").removeClass("step1-active step2-active").addClass("step3-active");
+
+        //            // Scroll đến form
+        //            $('html, body').animate({ scrollTop: $("#formBenhNhan").offset().top - 100 }, 300);
+        //        });
+        //    });
+        //}
+        function loadKhungGio(mabs, ngay) {
+            $.getJSON('/Home/GetCaLamViec', { mabs: mabs, ngay: ngay }, function (cas) {
+                let html = "";
+
+                // Lấy luôn số phiếu hẹn đã có
+                $.getJSON('/Home/GetSoPhieuHen', { mabs: mabs, ngay: ngay }, function (soPhieuData) {
+                    // soPhieuData: { "07:00": 2, "07:30": 3, ... }
+
+                    if (cas.includes("SANG")) {
+                        const sang = ["07:00", "07:30", "08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00"];
+                        html += "<h6 class='text-success fw-bold'>Ca sáng:</h6><div class='d-flex flex-wrap gap-2'>";
+                        sang.forEach(g => {
+                            const disabled = soPhieuData[g] >= 3 ? "disabled time-slot-disabled" : "";
+                            html += `<div class="time-slot ${disabled}" data-gio="${g}">${g}</div>`;
+                        });
+                        html += "</div>";
+                    }
+
+                    if (cas.includes("CHIEU")) {
+                        const chieu = ["13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00"];
+                        html += "<h6 class='text-primary fw-bold mt-3'>Ca chiều:</h6><div class='d-flex flex-wrap gap-2'>";
+                        chieu.forEach(g => {
+                            const disabled = soPhieuData[g] >= 3 ? "disabled time-slot-disabled" : "";
+                            html += `<div class="time-slot ${disabled}" data-gio="${g}">${g}</div>`;
+                        });
+                        html += "</div>";
+                    }
+
+                    $("#khungGioContainer").html(html);
+                    $("#khungGioSection").show();
+
+                    $(".time-slot").not(".disabled").click(function () {
+                        // ⭐ Lưu reference của time-slot được click (tránh lỗi scope của this)
+                        const $clickedSlot = $(this);
+                        const gioChon = $clickedSlot.data("gio") || $clickedSlot.attr("data-gio");
+
+                        // ⭐ Kiểm tra đăng nhập trước khi cho phép chọn giờ và hiển thị form
+                        $.getJSON('/TaiKhoan/CheckLoginStatus', function (status) {
+                            if (!status.isLoggedIn) {
+                                // Chưa đăng nhập → Yêu cầu đăng nhập với returnUrl
+                                if (confirm('Bạn cần đăng nhập để đặt lịch khám. Bấm OK để chuyển đến trang đăng nhập.')) {
+                                    const currentUrl = window.location.pathname;
+                                    window.location.href = '/TaiKhoan/DangNhap?returnUrl=' + encodeURIComponent(currentUrl);
+                                }
+                                return;
+                            }
+
+                            // Đã đăng nhập → Tiếp tục
+                            $(".time-slot").removeClass("selected");
+                            $clickedSlot.addClass("selected");
+
+                            // ⭐ Đảm bảo giá trị giờ được set đúng
+                            const ngayChon = $("#ngayLamViecPicker").val();
+                            console.log("Ngày chọn:", ngayChon);
+                            console.log("Giờ chọn:", gioChon);
+
+                            $("#formMadonvi").val($("#cboDonVi").val());
+                            $("#formMabs").val(mabs);
+                            $("#formNgay").val(ngayChon);
+                            $("#formGio").val(gioChon);
+
+                            // ⭐ Kiểm tra lại giá trị đã set
+                            console.log("Form ngày:", $("#formNgay").val());
+                            console.log("Form giờ:", $("#formGio").val());
+
+                            // ⭐ Tự động điền thông tin bệnh nhân nếu có
+                            $.getJSON('/Home/GetThongTinBenhNhan', function (data) {
+                                if (data.success) {
+                                    // Điền thông tin vào form
+                                    $('input[name="tenbn"]').val(data.tenbn);
+                                    $('select[name="gioitinh"]').val(data.gioitinh);
+                                    $('input[name="ngaysinh"]').val(data.ngaysinh);
+                                    $('input[name="cccd"]').val(data.cccd);
+                                    $('input[name="diachi"]').val(data.diachi);
+                                    $('input[name="thebhyt"]').val(data.thebhyt);
+                                    $('input[name="sdt"]').val(data.sdt);
+                                    $('input[name="email"]').val(data.email);
+
+                                    // Hiển thị thông báo
+                                    if (!$('#formBenhNhan .alert-info').length) {
+                                        $('#formBenhNhan').prepend(
+                                            '<div class="alert alert-info mb-3">' +
+                                            '<i class="bi bi-info-circle"></i> Thông tin bệnh nhân đã được điền sẵn. Bạn có thể chỉnh sửa nếu cần.' +
+                                            '</div>'
+                                        );
+                                    }
+                                }
+                            });
+
+                            $("#formBenhNhanWrapper").show();
+                            $("#step3").addClass("active");
+                            $(".step-indicator").removeClass("step1-active step2-active").addClass("step3-active");
+
+                            $('html, body').animate({ scrollTop: $("#formBenhNhanWrapper").offset().top - 100 }, 300);
+                        });
+                    });
+                });
+            });
+        }
+
+        // ⭐ Tự động load đơn vị và bác sĩ khi có mabs từ URL
+        $(document).ready(function () {
+            var mabs = '@(ViewBag.MABS ?? "")';
+            var madonvi = '@(ViewBag.MADONVI ?? "")';
+
+            if (mabs && madonvi) {
+                // Chọn đơn vị trong combobox
+                $("#cboDonVi").val(madonvi);
+
+                // Load danh sách bác sĩ của đơn vị
+                $.getJSON('/Home/GetBacSiByDonVi', { madonvi: madonvi }, function (data) {
+                    $("#cboBacSi").empty();
+                    $("#cboBacSi").append('<option value="">-- Chọn bác sĩ --</option>');
+                    $.each(data, function (i, bs) {
+                        $("#cboBacSi").append(`<option value="${bs.MABS}">${bs.TENBS}</option>`);
+                    });
+
+                    // Chọn bác sĩ đã chỉ định
+                    $("#cboBacSi").val(mabs);
+
+                    // Trigger change event để load chi tiết bác sĩ và lịch làm việc
+                    $("#cboBacSi").trigger('change');
+                });
+            }
+        });
+
+    </script>
+}

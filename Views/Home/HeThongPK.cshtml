@@ -1,0 +1,827 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v15.0" nonce="sdfVPVVj"></script>
+    <style>
+        .container {
+            display: flex;
+            width: 100%;
+            padding: 4% 2%;
+            box-sizing: border-box;
+            height: 100vh;
+        }
+
+        .box {
+            flex: 1;
+            overflow: hidden;
+            transition: .5s;
+            margin: 0 2%;
+            box-shadow: 0 20px 30px rgba(0,0,0,.1);
+            line-height: 0;
+        }
+
+            .box > img {
+                width: 200%;
+                height: calc(100% - 10vh);
+                object-fit: cover;
+                transition: .5s;
+            }
+
+            .box > span {
+                font-size: 3.8vh;
+                display: block;
+                text-align: center;
+                height: 10vh;
+                line-height: 2.6;
+            }
+
+            .box:hover {
+                flex: 1 1 50%;
+            }
+
+                .box:hover > img {
+                    width: 100%;
+                    height: 100%;
+                }
+
+        .img-container {
+            position: relative;
+            width: 450px;
+            height: 350px;
+            margin: 50px auto;
+            overflow: hidden;
+        }
+
+        .more {
+            position: absolute;
+            padding-left: 10px;
+            width: 90px;
+            height: 40px;
+            background: rgba(255, 255, 255, .6);
+            color: #222;
+            letter-spacing: 1px;
+            line-height: 40px;
+            text-align: center;
+            text-shadow: 0 1px 1px #fff;
+            -webkit-transition: color .5s;
+            transition: color .5s;
+            z-index: 1;
+        }
+
+            .more:before {
+                position: absolute;
+                content: '';
+                left: 0;
+                height: 40px;
+                width: 0;
+                background: #fff;
+                border-right: 10px solid #ff5346;
+                -webkit-transition: width .3s;
+                transition: width .3s;
+                z-index: -1;
+            }
+
+        .img-container > a:hover .more,
+        .img-container > a:hover .more:before {
+            width: 90px;
+            color: #ff5346;
+        }
+
+        //khac body {
+            background: #f2f2f2;
+        }
+
+        .center {
+            margin: 0 auto;
+            padding: 15px;
+            width: 720px;
+        }
+
+        h1 {
+            font-family: 'Lato', sans-serif;
+            font-weight: 700;
+        }
+
+        p {
+            font-family: 'Lato', sans-serif;
+            font-weight: 300;
+        }
+
+        .row {
+            margin-top: 48px;
+        }
+
+        .description {
+            margin-top: 24px;
+        }
+
+            .description p {
+                text-align: center;
+                font-weight: 400;
+                font-size: 16px;
+            }
+
+        /*With :after */
+        figure.test {
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            cursor: pointer;
+        }
+
+            figure.test img {
+                width: 100%;
+                height: 100%;
+            }
+
+            figure.test figcaption {
+                position: absolute;
+                top: 50%;
+                left: 22.5%;
+                right: 22.5%;
+                width: 200px;
+                opacity: 0;
+                z-index: 1;
+                transition: all 0.8s ease-out;
+                transition-delay: 0.2s;
+            }
+
+            figure.test:after {
+                display: inline-block;
+                position: absolute;
+                content: "";
+                top: 7%;
+                left: 10%;
+                right: 10%;
+                bottom: 7%;
+                background: white;
+                opacity: 0;
+                transition: all 0.8s ease-out;
+            }
+
+            figure.test:hover:after {
+                opacity: 0.9;
+            }
+
+            figure.test:hover figcaption {
+                transform: translateY(-50%);
+                opacity: 1;
+            }
+
+        #rotate {
+            perspective: 500px;
+        }
+
+            #rotate:after {
+                transform: rotateX(90deg);
+                transition: all 0.6s ease-in-out;
+            }
+
+            #rotate:hover:after {
+                transform: rotateX(0deg);
+            }
+
+            #rotate figcaption {
+                transition: all 0.6s ease-in-out;
+                transform: translateY(-50%) rotateX(90deg);
+            }
+
+            #rotate:hover figcaption {
+                transform: translateY(-50%) rotateX(0);
+            }
+
+        /*Without :after*/
+        .frame {
+            text-align: center;
+            position: relative;
+            cursor: pointer;
+            perspective: 500px;
+        }
+
+            .frame img {
+                width: 100%;
+                height: 100%;
+            }
+
+            .frame .details {
+                width: 75%;
+                height: 80%;
+                padding: 5% 10%;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) rotateY(90deg);
+                transform-origin: 50%;
+                background: rgba(255,255,255,0.9);
+                opacity: 0;
+                transition: all 0.4s ease-in;
+            }
+
+            .frame:hover .details {
+                transform: translate(-50%, -50%) rotateY(0deg);
+                opacity: 1;
+            }
+
+            /*Effect without Perspective*/
+            .frame#wth {
+                perspective: none;
+            }
+
+        //nut tro len body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 20px;
+        }
+
+        #myBtn {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 30px;
+            z-index: 99;
+            font-size: 18px;
+            border: none;
+            outline: none;
+            background-color: red;
+            color: white;
+            cursor: pointer;
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+            #myBtn:hover {
+                background-color: #555;
+            }
+
+
+        div.a {
+            text-align: center;
+        }
+        type="text/css" > @@media (min-width: 1025px) {
+            .float-contact;
+
+        {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            z-index: 99999;
+            text-align: left;
+        }
+
+        .chat-face, .hotline, .zalo, .face {
+            overflow: hidden;
+            border: none !important;
+            background: none !important;
+        }
+
+            .chat-face a, .hotline a, .zalo a, .face a {
+                display: block;
+                margin-bottom: 6px;
+            }
+
+                .chat-face a:hover, .hotline a:hover, .zalo a:hover, .face a:hover {
+                    background: #137b00;
+                    color: #fff;
+                    text-decoration: none;
+                }
+
+                .chat-face a img, .hotline a img, .zalo a img, .face a img {
+                    display: block;
+                    margin: auto;
+                }
+
+            .chat-face a, .hotline a, .zalo a, .face a {
+                color: #000;
+                text-align: center;
+                display: block;
+                font-size: 10px;
+            }
+
+        }
+
+        @@media (max-width: 1024px) {
+            .float-contact {
+                position: fixed;
+                bottom: 0px;
+                z-index: 99999;
+                display: flex;
+                background: linear-gradient(#fff,#137b00);
+                width: 100%;
+                height: 63px;
+            }
+
+            .face, .chat-face, .zalo, .hotline {
+                width: 25%;
+                text-align: center;
+                margin: auto;
+                border-left: 1px solid #fff;
+                border-right: 1px solid #fff;
+            }
+
+                .face a img, .chat-face a img, .zalo a img, .hotline a img {
+                    display: block;
+                    margin: 5px auto 5px;
+                }
+
+                .face a, .chat-face a, .zalo a, .hotline a {
+                    color: #fff;
+                    font-size: 13px;
+                }
+        }
+
+        .float-contact {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 99999;
+        }
+
+        .chat-zalo, .chat-facebook, .call-hotline {
+            display: block;
+            margin-bottom: 6px;
+            line-height: 0;
+        }
+        @@import url(https://fonts.googleapis.com/css?family=Open+Sans:400,500,300,700);
+
+        * {
+            font-family: Open Sans;
+        }
+
+        section {
+            width: 100%;
+            display: inline-block;
+            background: #333;
+            height: 50vh;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        .footer-distributed {
+            background: #666;
+            box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.12);
+            box-sizing: border-box;
+            width: 100%;
+            text-align: left;
+            font: bold 16px sans-serif;
+            padding: 55px 50px;
+        }
+
+            .footer-distributed .footer-left,
+            .footer-distributed .footer-center,
+            .footer-distributed .footer-right {
+                display: inline-block;
+                vertical-align: top;
+            }
+
+            /* Footer left */
+
+            .footer-distributed .footer-left {
+                width: 40%;
+            }
+
+            /* The company logo */
+
+            .footer-distributed h3 {
+                color: #ffffff;
+                font: normal 36px 'Open Sans', cursive;
+                margin: 0;
+            }
+
+                .footer-distributed h3 span {
+                    color: lightseagreen;
+                }
+
+            /* Footer links */
+
+            .footer-distributed .footer-links {
+                color: #ffffff;
+                margin: 20px 0 12px;
+                padding: 0;
+            }
+
+                .footer-distributed .footer-links a {
+                    display: inline-block;
+                    line-height: 1.8;
+                    font-weight: 400;
+                    text-decoration: none;
+                    color: inherit;
+                }
+
+            .footer-distributed .footer-company-name {
+                color: #222;
+                font-size: 14px;
+                font-weight: normal;
+                margin: 0;
+            }
+
+            /* Footer Center */
+
+            .footer-distributed .footer-center {
+                width: 35%;
+            }
+
+                .footer-distributed .footer-center i {
+                    background-color: #33383b;
+                    color: #ffffff;
+                    font-size: 25px;
+                    width: 38px;
+                    height: 38px;
+                    border-radius: 50%;
+                    text-align: center;
+                    line-height: 42px;
+                    margin: 10px 15px;
+                    vertical-align: middle;
+                }
+
+                    .footer-distributed .footer-center i.fa-envelope {
+                        font-size: 17px;
+                        line-height: 38px;
+                    }
+
+                .footer-distributed .footer-center p {
+                    display: inline-block;
+                    color: #ffffff;
+                    font-weight: 400;
+                    vertical-align: middle;
+                    margin: 0;
+                }
+
+                    .footer-distributed .footer-center p span {
+                        display: block;
+                        font-weight: normal;
+                        font-size: 14px;
+                        line-height: 2;
+                    }
+
+                    .footer-distributed .footer-center p a {
+                        color: lightseagreen;
+                        text-decoration: none;
+                        ;
+                    }
+
+            .footer-distributed .footer-links a:before {
+                content: "|";
+                font-weight: 300;
+                font-size: 20px;
+                left: 0;
+                color: #fff;
+                display: inline-block;
+                padding-right: 5px;
+            }
+
+            .footer-distributed .footer-links .link-1:before {
+                content: none;
+            }
+
+            /* Footer Right */
+
+            .footer-distributed .footer-right {
+                width: 20%;
+            }
+
+            .footer-distributed .footer-company-about {
+                line-height: 20px;
+                color: #ffffff;
+                font-size: 13px;
+                font-weight: normal;
+                margin: 0;
+            }
+
+                .footer-distributed .footer-company-about span {
+                    display: block;
+                    color: #ffffff;
+                    font-size: 14px;
+                    font-weight: bold;
+                    margin-bottom: 20px;
+                }
+
+            .footer-distributed .footer-icons {
+                margin-top: 25px;
+            }
+
+                .footer-distributed .footer-icons a {
+                    display: inline-block;
+                    width: 35px;
+                    height: 35px;
+                    cursor: pointer;
+                    background-color: #33383b;
+                    border-radius: 2px;
+                    font-size: 20px;
+                    color: #ffffff;
+                    text-align: center;
+                    line-height: 35px;
+                    margin-right: 3px;
+                    margin-bottom: 5px;
+                }
+
+        /* If you don't want the footer to be responsive, remove these media queries */
+
+        @@media (max-width: 880px) {
+
+            .footer-distributed {
+                font: bold 14px sans-serif;
+            }
+
+                .footer-distributed .footer-left,
+                .footer-distributed .footer-center,
+                .footer-distributed .footer-right {
+                    display: block;
+                    width: 100%;
+                    margin-bottom: 40px;
+                    text-align: center;
+                }
+
+                    .footer-distributed .footer-center i {
+                        margin-left: 0;
+                    }
+        }
+        //MENU
+        /* Clearing floats */
+        .cf:before,
+        .cf:after {
+            content: " ";
+            display: table;
+        }
+
+        .cf:after {
+            clear: both;
+        }
+
+        .cf {
+            *zoom: 1;
+        }
+
+        /* Mini reset, no margins, paddings or bullets */
+        .menu,
+        .submenu {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        /* Main level */
+        .menu {
+            /*margin: 50px auto;
+            width: 800px;*/
+            /* http://www.red-team-design.com/horizontal-centering-using-css-fit-content-value */
+            width: -moz-fit-content;
+            width: -webkit-fit-content;
+            width: fit-content;
+        }
+
+            .menu > li {
+                background: #1691cf /*#34495e*/;
+                float: left;
+                position: relative;
+                transform: skewX(25deg);
+            }
+
+            .menu a {
+                display: block;
+                color: #fff;
+                text-transform: uppercase;
+                text-decoration: none;
+                font-family: Arial, Helvetica;
+                font-size: 14px;
+            }
+
+            .menu li:hover {
+                background: #ddc014 /*#e74c3c*/;
+            }
+
+            .menu > li > a {
+                transform: skewX(-25deg);
+                padding: 1em 2em;
+            }
+
+        /* Dropdown */
+        .submenu {
+            position: absolute;
+            width: 200px;
+            left: 50%;
+            margin-left: -100px;
+            transform: skewX(-25deg);
+            transform-origin: left top;
+        }
+
+            .submenu li {
+                background-color: #34495e;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .submenu > li > a {
+                padding: 1em 2em;
+            }
+
+            .submenu > li::after {
+                content: '';
+                position: absolute;
+                top: -125%;
+                height: 100%;
+                width: 100%;
+                box-shadow: 0 0 50px rgba(0, 0, 0, .9);
+            }
+
+            /* Odd stuff */
+            .submenu > li:nth-child(odd) {
+                transform: skewX(-25deg) translateX(0);
+            }
+
+                .submenu > li:nth-child(odd) > a {
+                    transform: skewX(25deg);
+                }
+
+                .submenu > li:nth-child(odd)::after {
+                    right: -50%;
+                    transform: skewX(-25deg) rotate(3deg);
+                }
+
+            /* Even stuff */
+            .submenu > li:nth-child(even) {
+                transform: skewX(25deg) translateX(0);
+            }
+
+                .submenu > li:nth-child(even) > a {
+                    transform: skewX(-25deg);
+                }
+
+                .submenu > li:nth-child(even)::after {
+                    left: -50%;
+                    transform: skewX(25deg) rotate(3deg);
+                }
+
+            /* Show dropdown */
+            .submenu,
+            .submenu li {
+                opacity: 0;
+                visibility: hidden;
+            }
+
+                .submenu li {
+                    transition: .2s ease transform;
+                }
+
+        .menu > li:hover .submenu,
+        .menu > li:hover .submenu li {
+            opacity: 1;
+            visibility: visible;
+        }
+
+            .menu > li:hover .submenu li:nth-child(even) {
+                transform: skewX(25deg) translateX(15px);
+            }
+
+            .menu > li:hover .submenu li:nth-child(odd) {
+                transform: skewX(-25deg) translateX(-15px);
+            }
+    </style>
+    <link rel="stylesheet" href="~/Content/bootstrap.min.css" />
+    <script src="~/Scripts/jquery-3.3.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+
+</head>
+
+<body>
+
+    <ul class="menu cf">
+        <li><a href="/home/index"><img src="https://img.icons8.com/small/1x/home-page.png" alt="Home Page icon" /></a></li>
+        <li>
+            <a href="/home/GioiThieu">GIỚI THIỆU</a>
+
+        </li>
+        <li><a href="/home/ChuyenNganhVaDichVu">CHUYÊN NGÀNH - DỊCH VỤ</a></li>
+        <li><a href="/home/BacSi">BÁC SĨ</a></li>
+        <li><a href="/home/NhiKhoa">NHI KHOA</a></li>
+        <li><a href="/home/SieuAm">SIÊU ÂM</a></li>
+        <li><a href="/home/ChupXQuang">CHỤP X QUANG</a></li>
+        <li><a href="/home/HeThongPK">HỆ THỐNG PHÒNG KHÁM</a></li>
+        <li><a href="/home/Them">HỖ TRỢ TƯ VẤN</a></li>
+    </ul>  
+    <marquee><h5 class="text-danger" style="font-family: Arial">Phòng khám TTD là đơn vị đầu tiên cung cấp dịch vụ dành riêng cho nhi khoa, với hệ thống phòng khám quy mô lớn nhất TP. HCM.</h5></marquee>
+
+    <div class="a">
+        <p class="intro">
+            <h2 style="font-family:Arial">CHI NHÁNH THÀNH PHỐ HỒ CHÍ MINH</h2>
+        </p>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3919.0581139273195!2d106.62755585055223!3d10.806861137845743!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752be27d8b4f4d%3A0x92dcba2950430867!2zVHLGsOG7nW5nIMSQ4bqhaSBo4buNYyBDw7RuZyBuZ2hp4buHcCBUaOG7sWMgcGjhuqltIFRQLkhDTQ!5e0!3m2!1svi!2s!4v1668506727642!5m2!1svi!2s" width="300" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d2016.6541047775793!2d106.63834598879814!3d10.850455910875052!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175298e5e72fe71%3A0x489e418a70b9ebd!2zVHLGsOG7nW5nIFRp4buDdSBI4buNYyBOZ3V54buFbiBLaHV54bq_bg!5e0!3m2!1svi!2s!4v1670947845473!5m2!1svi!2s" width="300" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d2398.5593006074982!2d106.63016353620844!3d10.808008404779285!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175295f34982a3b%3A0x215003057b16fbb6!2zU8OibiBCw7NuZyBE4bqhIFBoaSBDxqE!5e0!3m2!1svi!2s!4v1670947889447!5m2!1svi!2s" width="300" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3919.0581139273195!2d106.62755585055223!3d10.806861137845743!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752be27d8b4f4d%3A0x92dcba2950430867!2zVHLGsOG7nW5nIMSQ4bqhaSBo4buNYyBDw7RuZyBuZ2hp4buHcCBUaOG7sWMgcGjhuqltIFRQLkhDTQ!5e0!3m2!1svi!2s!4v1668506727642!5m2!1svi!2s" width="300" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+        <div class="a">
+            <p class="intro">
+                <h2 style="font-family:Arial">CHI NHÁNH BẾN TRE</h2>
+            </p>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d9338.130807713276!2d106.37009380266107!3d10.24541853161507!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x310aa8f5e276481f%3A0xbd1c02d5a89bcb3b!2zQ8O0bmcgVmnDqm4gxJDhu5NuZyBLaOG7n2k!5e0!3m2!1svi!2s!4v1670947669693!5m2!1svi!2s" width="300" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d26412.65987480227!2d106.36046324686264!3d10.240167561117525!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x310aa86102451eab%3A0x6bb6620b89e6a4fb!2zQuG7h25oIHZp4buHbiBOZ3V54buFbiDEkMOsbmggQ2hp4buDdSBC4bq_biBUcmU!5e0!3m2!1svi!2s!4v1670947730286!5m2!1svi!2s" width="300" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d9341.543470898428!2d106.3314371229897!3d10.128916007486868!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31a008b108412169%3A0xfc7fe281e9a19d98!2zVHLGsOG7nW5nIFRIUFQgQ2hlIEd1ZXZhcmE!5e0!3m2!1svi!2s!4v1670947797941!5m2!1svi!2s" width="300" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+            <div class="float-contact">
+                <div class="chat-zalo">
+                    <a href="https://zalo.me/0352958712" target="_blank"><img title="Chat Zalo" src="https://classic.vn/wp-content/uploads/2022/07/zalo-icon.png" alt="zalo-icon" width="40" height="40" /></a>
+                </div>
+                <div class="chat-facebook">
+                    <a href="https://www.facebook.com/profile.php?id=100088049042486" target="_blank"><img title="Facebook" src="https://www.facebook.com/images/fb_icon_325x325.png" alt="facebook-icon" width="40" height="40" /></a>
+                </div>
+                <div class="call-hotline">
+                    <a href="tel:0123456789"><img title="Call Hotline" src="https://www.pngkit.com/png/detail/22-220966_phone-icon-png-red-icon-in-thoi-png.png" alt="phone-icon" width="40" height="40" /></a>
+                </div>
+            </div>
+            <hr>
+            <footer class="footer-distributed">
+
+                <div class="footer-left">
+
+                    <h3>Phòng khám TTD</h3>
+
+                    <p class="footer-links">
+                        <a href="/home/index" class="link-1" style="font-family:Arial">Home</a>
+
+                        <a href="/home/Bacsi" style="font-family:Arial">Bác sĩ</a>
+
+                        <a href="/home/NhiKhoa" style="font-family:Arial">Nhi khoa</a>
+
+                        <a href="/home/SieuAm" style="font-family:Arial">Siêu âm</a>
+
+                        <a href="/home/ChupXQuang" style="font-family:Arial">X quang</a>
+
+                        <a href="/home/HeThongPK" style="font-family:Arial">Hệ thống phòng khám</a>
+                    </p>
+
+
+                </div>
+
+                <div class="footer-center">
+
+                    <div>
+                        <i class="fa fa-map-marker"></i>
+                        <p></src><span style="font-family:Arial">Trụ sở chính:</span> 140 Lê Trọng Tấn, phường Tây Thạnh, quận Tân Phú, TP.HCM</p>
+                    </div>
+
+                    <div>
+                        <i class="fa fa-phone"></i>
+                        <p>Hotline: 090.0909.090</p>
+                    </div>
+
+                    <div>
+                        <i class="fa fa-envelope"></i>
+                        <p><a href="ttd2001@gmail.com">Mail: ttd2001@gmail.com</a></p>
+                    </div>
+
+                </div>
+
+                <div class="footer-right">
+
+                    <p class="footer-company-about">
+                        <span>Phòng khám TTD</span>
+                        Phòng khám TTD luôn luôn sẵn sàng phục vụ khách hàng tận tâm. Lấy uy tín lên hàng đầu.
+                    </p>
+
+                </div>
+
+            </footer>
+            <button onclick="topFunction()" id="myBtn" title="Go to top">↑</button>
+
+            <script>
+                // Get the button
+                let mybutton = document.getElementById("myBtn");
+
+                // When the user scrolls down 20px from the top of the document, show the button
+                window.onscroll = function () { scrollFunction() };
+
+                function scrollFunction() {
+                    if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                        mybutton.style.display = "block";
+                    } else {
+                        mybutton.style.display = "none";
+                    }
+                }
+
+                // When the user clicks on the button, scroll to the top of the document
+                function topFunction() {
+                    document.body.scrollTop = 0;
+                    document.documentElement.scrollTop = 0;
+                }
+            </script>
+
+
+
+
+        </div>
+
+    <div>
+        @*@RenderBody()*@
+    </div>
+
+</body>
+</html>
+
+

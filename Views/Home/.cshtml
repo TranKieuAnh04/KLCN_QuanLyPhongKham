@@ -1,0 +1,1116 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v15.0" nonce="sdfVPVVj"></script>
+    <style>
+        .container {
+            display: flex;
+            width: 100%;
+            padding: 4% 2%;
+            box-sizing: border-box;
+            height: 100vh;
+        }
+
+        .box {
+            flex: 1;
+            overflow: hidden;
+            transition: .5s;
+            margin: 0 2%;
+            box-shadow: 0 20px 30px rgba(0,0,0,.1);
+            line-height: 0;
+        }
+
+            .box > img {
+                width: 200%;
+                height: calc(100% - 10vh);
+                object-fit: cover;
+                transition: .5s;
+            }
+
+            .box > span {
+                font-size: 3.8vh;
+                display: block;
+                text-align: center;
+                height: 10vh;
+                line-height: 2.6;
+            }
+
+            .box:hover {
+                flex: 1 1 50%;
+            }
+
+                .box:hover > img {
+                    width: 100%;
+                    height: 100%;
+                }
+
+        .img-container {
+            position: relative;
+            width: 450px;
+            height: 350px;
+            margin: 50px auto;
+            overflow: hidden;
+        }
+
+        .more {
+            position: absolute;
+            padding-left: 10px;
+            width: 90px;
+            height: 40px;
+            background: rgba(255, 255, 255, .6);
+            color: #222;
+            letter-spacing: 1px;
+            line-height: 40px;
+            text-align: center;
+            text-shadow: 0 1px 1px #fff;
+            -webkit-transition: color .5s;
+            transition: color .5s;
+            z-index: 1;
+        }
+
+            .more:before {
+                position: absolute;
+                content: '';
+                left: 0;
+                height: 40px;
+                width: 0;
+                background: #fff;
+                border-right: 10px solid #ff5346;
+                -webkit-transition: width .3s;
+                transition: width .3s;
+                z-index: -1;
+            }
+
+        .img-container > a:hover .more,
+        .img-container > a:hover .more:before {
+            width: 90px;
+            color: #ff5346;
+        }
+
+        //khac 
+        body {
+            background: #f2f2f2;
+        }
+
+        .center {
+            margin: 0 auto;
+            padding: 15px;
+            width: 720px;
+        }
+
+        h1 {
+            font-family: 'Lato', sans-serif;
+            font-weight: 700;
+        }
+
+        p {
+            font-family: 'Lato', sans-serif;
+            font-weight: 300;
+        }
+
+        .row {
+            margin-top: 48px;
+        }
+
+        .description {
+            margin-top: 24px;
+        }
+
+            .description p {
+                text-align: center;
+                font-weight: 400;
+                font-size: 16px;
+            }
+
+        /*With :after */
+        figure.test {
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            cursor: pointer;
+        }
+
+            figure.test img {
+                width: 100%;
+                height: 100%;
+            }
+
+            figure.test figcaption {
+                position: absolute;
+                top: 50%;
+                left: 22.5%;
+                right: 22.5%;
+                width: 200px;
+                opacity: 0;
+                z-index: 1;
+                transition: all 0.8s ease-out;
+                transition-delay: 0.2s;
+            }
+
+            figure.test:after {
+                display: inline-block;
+                position: absolute;
+                content: "";
+                top: 7%;
+                left: 10%;
+                right: 10%;
+                bottom: 7%;
+                background: white;
+                opacity: 0;
+                transition: all 0.8s ease-out;
+            }
+
+            figure.test:hover:after {
+                opacity: 0.9;
+            }
+
+            figure.test:hover figcaption {
+                transform: translateY(-50%);
+                opacity: 1;
+            }
+
+        #rotate {
+            perspective: 500px;
+        }
+
+            #rotate:after {
+                transform: rotateX(90deg);
+                transition: all 0.6s ease-in-out;
+            }
+
+            #rotate:hover:after {
+                transform: rotateX(0deg);
+            }
+
+            #rotate figcaption {
+                transition: all 0.6s ease-in-out;
+                transform: translateY(-50%) rotateX(90deg);
+            }
+
+            #rotate:hover figcaption {
+                transform: translateY(-50%) rotateX(0);
+            }
+
+        /*Without :after*/
+        .frame {
+            text-align: center;
+            position: relative;
+            cursor: pointer;
+            perspective: 500px;
+        }
+
+            .frame img {
+                width: 100%;
+                height: 100%;
+            }
+
+            .frame .details {
+                width: 75%;
+                height: 80%;
+                padding: 5% 10%;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) rotateY(90deg);
+                transform-origin: 50%;
+                background: rgba(255,255,255,0.9);
+                opacity: 0;
+                transition: all 0.4s ease-in;
+            }
+
+            .frame:hover .details {
+                transform: translate(-50%, -50%) rotateY(0deg);
+                opacity: 1;
+            }
+
+            /*Effect without Perspective*/
+            .frame#wth {
+                perspective: none;
+            }
+
+        //nut tro len 
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 20px;
+        }
+
+        #myBtn {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 30px;
+            z-index: 99;
+            font-size: 18px;
+            border: none;
+            outline: none;
+            background-color: red;
+            color: white;
+            cursor: pointer;
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+            #myBtn:hover {
+                background-color: #555;
+            }
+
+        div.a {
+            text-align: center;
+        }
+
+        //hhhhhhhhhhhhhhhhhhhhhhhhhhhhhh 
+        html {
+            background: gray;
+            font-family:Arial;
+        }
+
+        p.intro {
+            background: white;
+            font-size: 1.5em;
+            padding: 1em;
+        }
+
+        .card-deck {
+            display: flex;
+            -webkit-box-orient: horizontal;
+            -webkit-box-direction: normal;
+        }
+
+            .card-deck .card {
+                margin-right: 10px;
+                margin-bottom: 10px;
+            }
+
+        .card {
+            flex: 1 1 250px;
+            max-width: 300px;
+            background: white;
+            border: 0;
+            box-shadow: 2px 10px 28px -2px rgba(0, 0, 0, 0.125), 0 1px 2px rgba(0, 0, 0, 0.02);
+            transition: all 0.5s;
+        }
+
+            .card:hover {
+                box-shadow: 2px 30px 28px -2px rgba(0, 0, 0, 0.125);
+                transform: translate3d(0, -10px, 0);
+            }
+
+            .card a {
+                position: relative;
+            }
+
+            .card .card-title {
+                margin-top: 0;
+                transition: all 250ms cubic-bezier(0.445, 0.05, 0.55, 0.95);
+                font-size: 16px;
+            }
+
+                .card .card-title a {
+                    color: black;
+                    text-decoration: none;
+                }
+
+                    .card .card-title a:hover {
+                        color: #fc0;
+                    }
+
+            .card .card-block {
+                border-style: solid;
+                border-color: rgba(0, 0, 0, 0.075);
+                border-width: 0 1px 1px 1px;
+                font-size: 14px;
+            }
+
+        .card-block {
+            -webkit-box-flex: 1;
+            -ms-flex: 1 1 auto;
+            flex: 1 1 auto;
+            padding: 1.25rem;
+        }
+
+        .card .card-block-anchorable {
+        }
+
+        .card .card-bottom-anchor {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            padding: 1.25rem;
+        }
+
+        .card .thumbnail-outer {
+            position: relative;
+        }
+
+        .thumbnail {
+            overflow: hidden;
+            position: relative;
+            outline: 0;
+            box-sizing: content-box;
+        }
+
+            .thumbnail::before {
+                content: "";
+                display: block;
+                padding-top: 100%;
+            }
+
+            .thumbnail .thumbnail-frame {
+                overflow: hidden;
+                position: absolute;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                outline: 0;
+            }
+
+            .thumbnail .centered {
+                position: absolute;
+                -webkit-transform: translate(50%,50%);
+                -moz-transform: translate(50%,50%);
+                -ms-transform: translate(50%,50%);
+                -o-transform: translate(50%,50%);
+                transform: translate(50%,50%);
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                box-sizing: content-box;
+                outline: 0;
+                display: block;
+            }
+
+            .thumbnail img {
+                position: absolute;
+                -webkit-transform: translate(-50%,-50%);
+                -moz-transform: translate(-50%,-50%);
+                -ms-transform: translate(-50%,-50%);
+                -o-transform: translate(-50%,-50%);
+                transform: translate(-50%,-50%);
+                top: 0;
+                left: 0;
+                height: 100%;
+            }
+
+        .ribbon {
+            position: absolute;
+            padding: 0.1em 3em;
+            font-size: 1em;
+            font-weight: bold;
+            right: 0;
+            bottom: 1em;
+            line-height: 1.875em;
+            color: black;
+            background: gold;
+            box-shadow: -1px 2px 3px rgba(0,0,0,0.5);
+        }
+
+            .ribbon:before, .ribbon:after {
+                position: absolute;
+                content: '';
+                display: block;
+            }
+
+            .ribbon:before {
+                width: 0.5em;
+                height: 2.05em;
+                padding: 0 0 0.5em;
+                top: 0;
+                right: -0.5em;
+                background: gold;
+                border-radius: 0 0 0.5em 0;
+            }
+
+            .ribbon:after {
+                width: 0.4em;
+                height: 0.4em;
+                background: rgba(0,0,0,0.5);
+                bottom: -0.4em;
+                right: -0.4em;
+                border-radius: 0 0 0.4em 0;
+                box-shadow: inset -1px 2px 2px rgba(0,0,0,0.3);
+            }
+
+        //hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh 
+        
+        type="text/css" > @@media (min-width: 1025px) {
+            .float-contact;
+
+        {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            z-index: 99999;
+            text-align: left;
+        }
+
+        .chat-face, .hotline, .zalo, .face {
+            overflow: hidden;
+            border: none !important;
+            background: none !important;
+        }
+
+            .chat-face a, .hotline a, .zalo a, .face a {
+                display: block;
+                margin-bottom: 6px;
+            }
+
+                .chat-face a:hover, .hotline a:hover, .zalo a:hover, .face a:hover {
+                    background: #137b00;
+                    color: #fff;
+                    text-decoration: none;
+                }
+
+                .chat-face a img, .hotline a img, .zalo a img, .face a img {
+                    display: block;
+                    margin: auto;
+                }
+
+            .chat-face a, .hotline a, .zalo a, .face a {
+                color: #000;
+                text-align: center;
+                display: block;
+                font-size: 10px;
+            }
+
+        }
+
+        @@media (max-width: 1024px) {
+            .float-contact {
+                position: fixed;
+                bottom: 0px;
+                z-index: 99999;
+                display: flex;
+                background: linear-gradient(#fff,#137b00);
+                width: 100%;
+                height: 63px;
+            }
+
+            .face, .chat-face, .zalo, .hotline {
+                width: 25%;
+                text-align: center;
+                margin: auto;
+                border-left: 1px solid #fff;
+                border-right: 1px solid #fff;
+            }
+
+                .face a img, .chat-face a img, .zalo a img, .hotline a img {
+                    display: block;
+                    margin: 5px auto 5px;
+                }
+
+                .face a, .chat-face a, .zalo a, .hotline a {
+                    color: #fff;
+                    font-size: 13px;
+                }
+        }
+
+        .float-contact {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 99999;
+        }
+
+        .chat-zalo, .chat-facebook, .call-hotline {
+            display: block;
+            margin-bottom: 6px;
+            line-height: 0;
+        }
+        @@import url(https://fonts.googleapis.com/css?family=Open+Sans:400,500,300,700);
+
+        * {
+            font-family: Open Sans;
+        }
+
+        section {
+            width: 100%;
+            display: inline-block;
+            background: #333;
+            height: 50vh;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        .footer-distributed {
+            background: #666;
+            box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.12);
+            box-sizing: border-box;
+            width: 100%;
+            text-align: left;
+            font: bold 16px sans-serif;
+            padding: 55px 50px;
+        }
+
+            .footer-distributed .footer-left,
+            .footer-distributed .footer-center,
+            .footer-distributed .footer-right {
+                display: inline-block;
+                vertical-align: top;
+            }
+
+            /* Footer left */
+
+            .footer-distributed .footer-left {
+                width: 40%;
+            }
+
+            /* The company logo */
+
+            .footer-distributed h3 {
+                color: #ffffff;
+                font: normal 36px 'Open Sans', cursive;
+                margin: 0;
+            }
+
+                .footer-distributed h3 span {
+                    color: lightseagreen;
+                }
+
+            /* Footer links */
+
+            .footer-distributed .footer-links {
+                color: #ffffff;
+                margin: 20px 0 12px;
+                padding: 0;
+            }
+
+                .footer-distributed .footer-links a {
+                    display: inline-block;
+                    line-height: 1.8;
+                    font-weight: 400;
+                    text-decoration: none;
+                    color: inherit;
+                }
+
+            .footer-distributed .footer-company-name {
+                color: #222;
+                font-size: 14px;
+                font-weight: normal;
+                margin: 0;
+            }
+
+            /* Footer Center */
+
+            .footer-distributed .footer-center {
+                width: 35%;
+            }
+
+                .footer-distributed .footer-center i {
+                    background-color: #33383b;
+                    color: #ffffff;
+                    font-size: 25px;
+                    width: 38px;
+                    height: 38px;
+                    border-radius: 50%;
+                    text-align: center;
+                    line-height: 42px;
+                    margin: 10px 15px;
+                    vertical-align: middle;
+                }
+
+                    .footer-distributed .footer-center i.fa-envelope {
+                        font-size: 17px;
+                        line-height: 38px;
+                    }
+
+                .footer-distributed .footer-center p {
+                    display: inline-block;
+                    color: #ffffff;
+                    font-weight: 400;
+                    vertical-align: middle;
+                    margin: 0;
+                }
+
+                    .footer-distributed .footer-center p span {
+                        display: block;
+                        font-weight: normal;
+                        font-size: 14px;
+                        line-height: 2;
+                    }
+
+                    .footer-distributed .footer-center p a {
+                        color: lightseagreen;
+                        text-decoration: none;
+                        ;
+                    }
+
+            .footer-distributed .footer-links a:before {
+                content: "|";
+                font-weight: 300;
+                font-size: 20px;
+                left: 0;
+                color: #fff;
+                display: inline-block;
+                padding-right: 5px;
+            }
+
+            .footer-distributed .footer-links .link-1:before {
+                content: none;
+            }
+
+            /* Footer Right */
+
+            .footer-distributed .footer-right {
+                width: 20%;
+            }
+
+            .footer-distributed .footer-company-about {
+                line-height: 20px;
+                color: #ffffff;
+                font-size: 13px;
+                font-weight: normal;
+                margin: 0;
+            }
+
+                .footer-distributed .footer-company-about span {
+                    display: block;
+                    color: #ffffff;
+                    font-size: 14px;
+                    font-weight: bold;
+                    margin-bottom: 20px;
+                }
+
+            .footer-distributed .footer-icons {
+                margin-top: 25px;
+            }
+
+                .footer-distributed .footer-icons a {
+                    display: inline-block;
+                    width: 35px;
+                    height: 35px;
+                    cursor: pointer;
+                    background-color: #33383b;
+                    border-radius: 2px;
+                    font-size: 20px;
+                    color: #ffffff;
+                    text-align: center;
+                    line-height: 35px;
+                    margin-right: 3px;
+                    margin-bottom: 5px;
+                }
+
+        /* If you don't want the footer to be responsive, remove these media queries */
+
+        @@media (max-width: 880px) {
+
+            .footer-distributed {
+                font: bold 14px sans-serif;
+            }
+
+                .footer-distributed .footer-left,
+                .footer-distributed .footer-center,
+                .footer-distributed .footer-right {
+                    display: block;
+                    width: 100%;
+                    margin-bottom: 40px;
+                    text-align: center;
+                }
+
+                    .footer-distributed .footer-center i {
+                        margin-left: 0;
+                    }
+        }
+        //MENU
+        /* Clearing floats */
+        .cf:before,
+        .cf:after {
+            content: " ";
+            display: table;
+        }
+
+        .cf:after {
+            clear: both;
+        }
+
+        .cf {
+            *zoom: 1;
+        }
+
+        /* Mini reset, no margins, paddings or bullets */
+        .menu,
+        .submenu {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        /* Main level */
+        .menu {
+            /*margin: 50px auto;
+            width: 800px;*/
+            /* http://www.red-team-design.com/horizontal-centering-using-css-fit-content-value */
+            width: -moz-fit-content;
+            width: -webkit-fit-content;
+            width: fit-content;
+        }
+
+            .menu > li {
+                background: #1691cf /*#34495e*/;
+                float: left;
+                position: relative;
+                transform: skewX(25deg);
+            }
+
+            .menu a {
+                display: block;
+                color: #fff;
+                text-transform: uppercase;
+                text-decoration: none;
+                font-family: Arial, Helvetica;
+                font-size: 14px;
+            }
+
+            .menu li:hover {
+                background: #ddc014 /*#e74c3c*/;
+            }
+
+            .menu > li > a {
+                transform: skewX(-25deg);
+                padding: 1em 2em;
+            }
+
+        /* Dropdown */
+        .submenu {
+            position: absolute;
+            width: 200px;
+            left: 50%;
+            margin-left: -100px;
+            transform: skewX(-25deg);
+            transform-origin: left top;
+        }
+
+            .submenu li {
+                background-color: #34495e;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .submenu > li > a {
+                padding: 1em 2em;
+            }
+
+            .submenu > li::after {
+                content: '';
+                position: absolute;
+                top: -125%;
+                height: 100%;
+                width: 100%;
+                box-shadow: 0 0 50px rgba(0, 0, 0, .9);
+            }
+
+            /* Odd stuff */
+            .submenu > li:nth-child(odd) {
+                transform: skewX(-25deg) translateX(0);
+            }
+
+                .submenu > li:nth-child(odd) > a {
+                    transform: skewX(25deg);
+                }
+
+                .submenu > li:nth-child(odd)::after {
+                    right: -50%;
+                    transform: skewX(-25deg) rotate(3deg);
+                }
+
+            /* Even stuff */
+            .submenu > li:nth-child(even) {
+                transform: skewX(25deg) translateX(0);
+            }
+
+                .submenu > li:nth-child(even) > a {
+                    transform: skewX(-25deg);
+                }
+
+                .submenu > li:nth-child(even)::after {
+                    left: -50%;
+                    transform: skewX(25deg) rotate(3deg);
+                }
+
+            /* Show dropdown */
+            .submenu,
+            .submenu li {
+                opacity: 0;
+                visibility: hidden;
+            }
+
+                .submenu li {
+                    transition: .2s ease transform;
+                }
+
+        .menu > li:hover .submenu,
+        .menu > li:hover .submenu li {
+            opacity: 1;
+            visibility: visible;
+        }
+
+            .menu > li:hover .submenu li:nth-child(even) {
+                transform: skewX(25deg) translateX(15px);
+            }
+
+            .menu > li:hover .submenu li:nth-child(odd) {
+                transform: skewX(-25deg) translateX(-15px);
+            }
+    </style>
+    <link rel="stylesheet" href="~/Content/bootstrap.min.css" />
+    <script src="~/Scripts/jquery-3.3.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+
+</head>
+
+<body>
+
+    <ul class="menu cf">
+        <li><a href="/home/index"><img src="https://img.icons8.com/small/1x/home-page.png" alt="Home Page icon" /></a></li>
+        <li>
+            <a href="/home/GioiThieu">GIỚI THIỆU</a>
+
+        </li>
+        <li><a href="/home/ChuyenNganhVaDichVu">CHUYÊN NGÀNH - DỊCH VỤ</a></li>
+        <li><a href="/home/BacSi">BÁC SĨ</a></li>
+        <li><a href="/home/NhiKhoa">NHI KHOA</a></li>
+        <li><a href="/home/SieuAm">SIÊU ÂM</a></li>
+        <li><a href="/home/ChupXQuang">CHỤP X QUANG</a></li>
+        <li><a href="/home/HeThongPK">HỆ THỐNG PHÒNG KHÁM</a></li>
+        <li><a href="/home/Them">HỖ TRỢ TƯ VẤN</a></li>
+    </ul>  
+    <marquee><h5 class="text-danger" style="font-family: Arial">Phòng khám TTD là đơn vị đầu tiên cung cấp dịch vụ dành riêng cho nhi khoa, với hệ thống phòng khám quy mô lớn nhất TP. HCM.</h5></marquee>
+    <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="true">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://nhatkhoa.vn/wp-content/uploads/2019/07/Banner-Sieu-am-dan-hoi-mo-Cty-Nhat-Khoa-1980x720px-01-scaled-1980x720.jpg" class="d-block w-100">
+            </div>
+            <div class="carousel-item">
+                <img src="https://nhatkhoa.vn/wp-content/uploads/2019/07/Banner-Sieu-am-dan-hoi-mo-Cty-Nhat-Khoa-1980x720px-01-scaled-1980x720.jpg" class="d-block w-100">
+            </div>
+            <div class="carousel-item">
+                <img src="https://nhatkhoa.vn/wp-content/uploads/2019/07/Banner-Sieu-am-dan-hoi-mo-Cty-Nhat-Khoa-1980x720px-01-scaled-1980x720.jpg" class="d-block w-100">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+    <div class="row g-0 bg-light position-relative">
+        <div class="col-md-6 mb-md-0 p-md-4">
+            <img src="https://afamilycdn.com/2019/6/9/photo-3-15601039510521516085820.gif" class="w-100" width="50" height="400">
+
+        </div>
+        <div class="col-md-6 p-4 ps-md-0 text-dark">
+            <h1 id="gioithieu" class="mt-0 text-primary" style="font-family:Arial">GIỚI THIỆU VỀ SIÊU ÂM</h1>
+            <p style="font-size:18px ">
+                Hệ thống Phòng khám TTD cung cấp dịch vụ khám Siêu Âm, khám toàn diện bao gồm: siêu âm (3D, 4D, Tim, Trị liệu, Ổ bụng).
+
+                <br />Đội ngũ Y - Bác sĩ giàu kinh nghiệm và đang trực tiếp khám, chữa bệnh tại các bệnh viện Từ Dũ, Hùng Vương.
+                <br/>Thêm vào đó đội ngũ bác sĩ rất tận tâm, có kinh nghiệm lâu năm cũng sẽ biết cách tư vấn, trò chuyện để người bệnh cởi mở, chia sẻ vấn đề “thầm kín”. Các bác sĩ sẽ trực tiếp thăm khám, giải thích cặn kẽ kết quả xét nghiệm, chẩn đoán và có những hỗ trợ, chăm sóc y học cần thiết.
+            </p>
+
+        </div>
+    </div>
+
+    <div class="a">
+        <h1>PHÍ DỊCH VỤ</h1>
+    </div>
+    
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th style="font-family:Arial">STT</th>
+                <th style="font-family:Arial">TÊN DỊCH VỤ</th>
+                <th style="font-family:Arial">PHÍ DỊCH VỤ(ĐƠN THAI)</th>
+                <th style="font-family:Arial">PHÍ DỊCH VỤ(ĐA THAI)</th>
+                <th style="font-family:Arial">PHÍ DỊCH VỤ</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>1</strong></td>
+                <td style="font-family:Arial">Khám Sản, Phụ Khoa</td>
+                <td>250.000</td>
+                <td>330.000</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td><strong>2</strong></td>
+                <td style="font-family:Arial">Gói khám sản và siêu âm sản trắng đen (Tiết kiệm 50.000đ)</td>
+                <td>500.000</td>
+                <td>680.000</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td><strong>3</strong></td>
+                <td style="font-family:Arial">Gói khám sản và siêu âm màu Doppler (Tiết kiệm 50.000đ)/td>
+                <td>550.000</td>
+                <td>730.000</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td><strong>4</strong></td>
+                <td style="font-family:Arial">Gói khám sản và siêu âm 4D (Tiết kiệm 50.000đ)</td>
+                <td>650.000</td>
+                <td>830.000</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td><strong>5</strong></td>
+                <td style="font-family:Arial">Siêu âm Doppler</td>
+                <td></td>
+                <td></td>
+                <td>230.000</td>
+            </tr>
+            <tr>
+                <td><strong>6</strong></td>
+                <td style="font-family:Arial">Siêu âm tim</td>
+                <td></td>
+                <td></td>
+                <td>300.000</td>
+            </tr>
+            <tr>
+                <td><strong>7</strong></td>
+                <td style="font-family:Arial">Siêu âm trị liệu</td>
+                <td></td>
+                <td></td>
+                <td>350.000</td>
+            </tr>
+            <tr>
+                <td><strong>8</strong></td>
+                <td style="font-family:Arial">Siêu âm ổ bụng</td>
+                <td></td>
+                <td></td>
+                <td>350.000</td>
+            </tr>
+            <tr>
+                <td><strong>9</strong></td>
+                <td style="font-family:Arial">Siêu âm đầu dò</td>
+                <td></td>
+                <td></td>
+                <td>220.000</td>
+            </tr>
+           
+
+        </tbody>
+    </table>
+
+    <div class="a">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/g95wck2CdvA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div class="float-contact">
+        <div class="chat-zalo">
+            <a href="https://zalo.me/0352958712" target="_blank"><img title="Chat Zalo" src="https://classic.vn/wp-content/uploads/2022/07/zalo-icon.png" alt="zalo-icon" width="40" height="40" /></a>
+        </div>
+        <div class="chat-facebook">
+            <a href="https://www.facebook.com/profile.php?id=100088049042486" target="_blank"><img title="Facebook" src="https://www.facebook.com/images/fb_icon_325x325.png" alt="facebook-icon" width="40" height="40" /></a>
+        </div>
+        <div class="call-hotline">
+            <a href="tel:0123456789"><img title="Call Hotline" src="https://www.pngkit.com/png/detail/22-220966_phone-icon-png-red-icon-in-thoi-png.png" alt="phone-icon" width="40" height="40" /></a>
+        </div>
+    </div>
+    <hr>
+    <footer class="footer-distributed">
+
+        <div class="footer-left">
+
+            <h3>Phòng khám TTD</h3>
+
+            <p class="footer-links">
+                <a href="/home/index" class="link-1" style="font-family:Arial">Home</a>
+
+                <a href="/home/Bacsi" style="font-family:Arial">Bác sĩ</a>
+
+                <a href="/home/NhiKhoa" style="font-family:Arial">Nhi khoa</a>
+
+                <a href="/home/SieuAm" style="font-family:Arial">Siêu âm</a>
+
+                <a href="/home/ChupXQuang" style="font-family:Arial">X quang</a>
+
+                <a href="/home/HeThongPK" style="font-family:Arial">Hệ thống phòng khám</a>
+            </p>
+
+
+        </div>
+
+        <div class="footer-center">
+
+            <div>
+                <i class="fa fa-map-marker"></i>
+                <p></src><span style="font-family:Arial">Trụ sở chính:</span> 140 Lê Trọng Tấn, phường Tây Thạnh, quận Tân Phú, TP.HCM</p>
+            </div>
+
+            <div>
+                <i class="fa fa-phone"></i>
+                <p>Hotline: 090.0909.090</p>
+            </div>
+
+            <div>
+                <i class="fa fa-envelope"></i>
+                <p><a href="ttd2001@gmail.com">Mail: ttd2001@gmail.com</a></p>
+            </div>
+
+        </div>
+
+        <div class="footer-right">
+
+            <p class="footer-company-about">
+                <span>Phòng khám TTD</span>
+                Phòng khám TTD luôn luôn sẵn sàng phục vụ khách hàng tận tâm. Lấy uy tín lên hàng đầu.
+            </p>
+
+        </div>
+
+    </footer>
+    <button onclick="topFunction()" id="myBtn" title="Go to top">↑</button>
+
+    <script>
+        // Get the button
+        let mybutton = document.getElementById("myBtn");
+
+        // When the user scrolls down 20px from the top of the document, show the button
+        window.onscroll = function () { scrollFunction() };
+
+        function scrollFunction() {
+            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                mybutton.style.display = "block";
+            } else {
+                mybutton.style.display = "none";
+            }
+        }
+
+        // When the user clicks on the button, scroll to the top of the document
+        function topFunction() {
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        }
+    </script>
+
+
+
+
+    </div>
+
+    <div>
+        @*@RenderBody()*@
+    </div>
+
+</body>
+</html>
+
+

@@ -1,0 +1,106 @@
+﻿@model QLPhongKham.Models.BACSI
+@{
+    ViewBag.Title = "Thông tin bác sĩ";
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+    var lichLam = ViewBag.LichLam as List<QLPhongKham.Models.BANGPHANCONG>;
+    var bacSiCungKhoa = ViewBag.BacSiCungKhoa as List<QLPhongKham.Models.BACSI>;
+}
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row mb-5 align-items-center">
+            <div class="col-md-4 text-center">
+                <img src="~/Images/BacSi/@(Model.HINHANH ?? "default.png")"
+                     alt="@Model.TENBS"
+                     class="rounded-circle border border-primary shadow"
+                     style="width:200px; height:200px; object-fit:cover;">
+            </div>
+            <div class="col-md-8">
+                <h3 class="fw-bold text-primary mb-3">@Model.TENBS</h3>
+                <p><strong>Khoa:</strong> @Model.DONVI?.TENDONVI</p>
+                <p><strong>Giới tính:</strong> @Model.GIOITINH</p>
+                <p><strong>Ngày sinh:</strong> @Model.NGAYSINH?.ToString("dd/MM/yyyy")</p>
+                <p><strong>Email:</strong> @Model.EMAIL</p>
+                <p><strong>Số điện thoại:</strong> @Model.SDT</p>
+                <p class="text-secondary"><strong>Giới thiệu:</strong> @Model.MOTA</p>
+
+                <div class="mt-4">
+                    <a href="@Url.Action("BacSi", "Home", new { madonvi = Model.MADONVI })"
+                       class="btn btn-secondary me-2">
+                        <i class="bi bi-arrow-left"></i> Quay lại
+                    </a>
+                    <a href="@Url.Action("DatLich", "DatLich", new { mabs = Model.MABS })"
+                       class="btn btn-primary">
+                        <i class="bi bi-calendar-check"></i> Đặt lịch khám
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <h4 class="fw-bold text-center text-primary mb-3">Lịch làm việc trong tuần</h4>
+
+        @if (lichLam != null && lichLam.Any())
+        {
+            <div class="table-responsive mb-5">
+                <table class="table table-bordered text-center">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Ngày làm</th>
+                            <th>Phòng</th>
+                            <th>Ca làm</th>
+                            <th>Trạng thái</th>
+                            <th>Ghi chú</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in lichLam)
+                        {
+                            <tr>
+                                <td>@item.NGAYLAM.ToString("dd/MM/yyyy")</td>
+                                <td>@item.MAPHONG</td>
+                                <td>@item.MACA</td>
+                                <td>@item.TRANGTHAI</td>
+                                <td>@item.GHI_CHU</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <p class="text-center text-muted">Chưa có lịch làm việc trong tuần.</p>
+        }
+
+        <h4 class="fw-bold text-center text-primary mb-4">
+            Các bác sĩ khác cùng khoa (@Model.DONVI?.TENDONVI)
+        </h4>
+
+        <div class="row justify-content-center g-4">
+            @foreach (var bs in bacSiCungKhoa)
+            {
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="card shadow-sm border-0 text-center">
+                        <div class="card-body">
+                            <img src="~/Images/BacSi/@(bs.HINHANH ?? "default.png")"
+                                 class="rounded-circle mb-3"
+                                 style="width:120px; height:120px; object-fit:cover;" />
+                            <h6 class="fw-bold">@bs.TENBS</h6>
+                            <p class="text-muted">@bs.GIOITINH</p>
+                            <a href="@Url.Action("ChiTiet", "Home", new { id = bs.MABS })"
+                               class="btn btn-outline-primary btn-sm">
+                                Xem chi tiết
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    .card:hover {
+        transform: translateY(-5px);
+        transition: all 0.3s ease;
+    }
+</style>

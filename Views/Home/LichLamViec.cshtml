@@ -1,0 +1,270 @@
+@{
+    ViewBag.Title = "Lịch làm việc";
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch Làm Việc</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0d6efd;
+            --primary-dark: #0b5ed7;
+            --success: #28a745;
+            --border: #e5e7eb;
+            --card-bg: #ffffff;
+            --text-dark: #2c3e50;
+            --text-muted: #6c757d;
+        }
+
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .doctor-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .doctor-card:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            transform: translateY(-2px);
+        }
+
+        .doctor-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .doctor-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+        }
+
+        .doctor-info h3 {
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .doctor-info p {
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .schedule-table th {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .schedule-table td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid var(--border);
+            background: white;
+        }
+
+        .schedule-item {
+            background: var(--success);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin: 2px;
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .empty-schedule {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .date-header {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        @media (max-width: 768px) {
+            .doctor-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .schedule-table {
+                font-size: 12px;
+            }
+
+            .schedule-table th,
+            .schedule-table td {
+                padding: 8px 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="page-header">
+            <h1><i class="fas fa-calendar-week"></i> Lịch Làm Việc</h1>
+            <p>Xem lịch làm việc của các bác sĩ trong 2 tuần tới</p>
+        </div>
+
+        @{
+            var lichTheoBacSi = ViewBag.LichTheoBacSi as dynamic;
+            var startOfWeek = ViewBag.StartOfWeek as DateTime? ?? DateTime.Today;
+            var endOfWeek = ViewBag.EndOfWeek as DateTime? ?? DateTime.Today.AddDays(13);
+        }
+
+        @if (lichTheoBacSi != null)
+        {
+            foreach (var item in lichTheoBacSi)
+            {
+                var bacSi = item.BacSi as QLPhongKham.Models.BACSI;
+                var lichLam = item.LichLam as List<QLPhongKham.Models.BANGPHANCONG>;
+
+                <div class="doctor-card">
+                    <div class="doctor-header">
+                        <img src="~/Images/BacSi/@(bacSi.MABS ?? "default").jpg" 
+                             alt="@bacSi.TENBS" 
+                             class="doctor-avatar" 
+                             onerror="this.src='https://via.placeholder.com/100?text=BS'" />
+                        <div class="doctor-info">
+                            <h3>@bacSi.TENBS</h3>
+                            <p><i class="fas fa-hospital"></i> @(bacSi.DONVI != null ? bacSi.DONVI.TENDONVI : "Chưa xác định")</p>
+                            @if (!string.IsNullOrEmpty(bacSi.EMAIL))
+                            {
+                                <p><i class="fas fa-envelope"></i> @bacSi.EMAIL</p>
+                            }
+                        </div>
+                    </div>
+
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Thứ 2</th>
+                                <th>Thứ 3</th>
+                                <th>Thứ 4</th>
+                                <th>Thứ 5</th>
+                                <th>Thứ 6</th>
+                                <th>Thứ 7</th>
+                                <th>Chủ nhật</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                var currentDate = startOfWeek;
+                                var weeks = new List<List<DateTime>>();
+                                var week = new List<DateTime>();
+
+                                while (currentDate <= endOfWeek)
+                                {
+                                    week.Add(currentDate);
+                                    if (currentDate.DayOfWeek == DayOfWeek.Sunday || currentDate == endOfWeek)
+                                    {
+                                        weeks.Add(week);
+                                        week = new List<DateTime>();
+                                    }
+                                    currentDate = currentDate.AddDays(1);
+                                }
+                            }
+
+                            @foreach (var weekDates in weeks)
+                            {
+                                <tr>
+                                    @for (int dayOfWeek = 0; dayOfWeek < 7; dayOfWeek++)
+                                    {
+                                        var targetDayOfWeek = dayOfWeek == 6 ? DayOfWeek.Sunday : (DayOfWeek)(dayOfWeek + 1);
+                                        var date = weekDates.FirstOrDefault(d => d.DayOfWeek == targetDayOfWeek);
+                                        <td>
+                                            @if (date != default(DateTime))
+                                            {
+                                                <div class="date-header">@date.ToString("dd/MM")</div>
+                                                @{
+                                                    var lichNgay = lichLam != null ? lichLam.Where(l => l.NGAYLAM.Date == date.Date).ToList() : new List<QLPhongKham.Models.BANGPHANCONG>();
+                                                }
+                                                @if (lichNgay.Any())
+                                                {
+                                                    foreach (var lich in lichNgay)
+                                                    {
+                                                        var ca = lich.CA_LAMVIEC;
+                                                        var phong = lich.PHONGKHAM;
+                                                        <div class="schedule-item">
+                                                            @if (ca != null)
+                                                            {
+                                                                var gioBatDau = ca.GIOBATDAU.HasValue ? ca.GIOBATDAU.Value.ToString(@"hh\:mm") : "";
+                                                                var gioKetThuc = ca.GIOKETTHUC.HasValue ? ca.GIOKETTHUC.Value.ToString(@"hh\:mm") : "";
+                                                                <div><i class="fas fa-clock"></i> @gioBatDau - @gioKetThuc</div>
+                                                            }
+                                                            @if (phong != null && !string.IsNullOrEmpty(phong.TENPHONG))
+                                                            {
+                                                                <div><i class="fas fa-door-open"></i> @phong.TENPHONG</div>
+                                                            }
+                                                        </div>
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <span class="empty-schedule">Nghỉ</span>
+                                                }
+                                            }
+                                        </td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="doctor-card text-center py-5">
+                <i class="fas fa-calendar-times" style="font-size: 64px; color: var(--text-muted); margin-bottom: 20px;"></i>
+                <h3 style="color: var(--text-dark);">Chưa có lịch làm việc</h3>
+                <p style="color: var(--text-muted);">Hiện tại chưa có lịch làm việc nào được cập nhật.</p>
+            </div>
+        }
+    </div>
+</body>
+</html>
+

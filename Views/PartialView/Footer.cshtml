@@ -1,0 +1,249 @@
+﻿@*@{
+        ViewBag.Title = "Footer";
+    }
+
+    <h2>Footer</h2>*@
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+
+
+
+<footer class="footer-distributed">
+
+
+    <div class="float-contact">
+        <div class="chat-zalo">
+            <a href="https://zalo.me/161124468397603457" target="_blank"><img title="Chat Zalo" src="https://classic.vn/wp-content/uploads/2022/07/zalo-icon.png" alt="zalo-icon" width="40" height="40" /></a>
+        </div>
+        <div class="chat-facebook">
+            <a href="https://www.facebook.com/phongkhamdakhoaquoctesaigon" target="_blank"><img title="Facebook" src="https://www.facebook.com/images/fb_icon_325x325.png" alt="facebook-icon" width="40" height="40" /></a>
+        </div>
+        <div class="call-hotline">
+            <a href="tel:02838213456"><img title="Call Hotline" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdVmeexmvhb0nHikKcnlgtwQXgzwtRG1ckSg&s" alt="phone-icon" width="40" height="40" /></a>
+        </div>
+    </div>
+
+
+
+    <section class="contact-section py-4">
+        <div class="container">
+            <div class="row justify-content-center g-4">
+                <!-- Ô liên hệ -->
+                <div class="col-md-5">
+                    <div class="contact-box d-flex align-items-center">
+                        <div class="icon-box">
+                            <i class="bi bi-telephone-fill"></i>
+                        </div>
+                        <div>
+                            <p class="mb-1 fw-bold">Bạn cần tư vấn? Hãy liên hệ:</p>
+                            <p class="mb-0 text-light-blue fw-semibold">(028) 38.213.456</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ô email -->
+                <div class="col-md-5">
+                    <div class="contact-box d-flex align-items-center">
+                        <div class="icon-box">
+                            <i class="bi bi-envelope-fill"></i>
+                        </div>
+                        <div>
+                            <p class="mb-1 fw-bold">Bạn cần hỗ trợ? Hãy gửi mail:</p>
+                            <p class="mb-0 fw-semibold text-white">info@taimuihongsg.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="mt-4 border-light">
+        </div>
+    </section>
+
+
+    <div class="footer-left text-white">
+        <h3 class="footer-title">
+            <i class="bi bi-hospital fs-4 text-white"></i>
+            Hệ Thống Đa Khoa Quốc Tế Sài Gòn – Quận 1 (SIGC – Q1)
+        </h3>
+
+        <p class="footer-info">
+            <i class="bi bi-geo-alt-fill text-white me-2"></i>
+            9 - 15 Trịnh Văn Cấn, Phường Bến Thành, TP.HCM
+            @Html.Raw(@"<a href='https://www.google.com/maps/place/Sai+Gon+ENT+Hospital/@10.7673352,106.6968308,17z/data=!3m1!4b1!4m6!3m5!1s0x31752f3fd5a3fb89:0xe23cf3351c688806!8m2!3d10.7673352!4d106.6968308!16s%2Fg%2F1tk6x_4x?hl=en-VN&entry=ttu'
+              class='text-decoration-none text-info ms-1'
+              target='_blank'
+              rel='noopener noreferrer'>
+              (Xem bản đồ)
+            </a>")
+        </p>
+
+        <p class="footer-info">
+            <i class="bi bi-telephone-fill text-white me-2"></i>
+            (028) 38.213.456
+        </p>
+
+        <p class="footer-info">
+            <i class="bi bi-envelope-fill text-white me-2"></i>
+            info@taimuihongsg.com
+        </p>
+
+        <p class="footer-info">
+            <i class="bi bi-clock-fill text-white me-2"></i>
+            Thứ Hai - Thứ Bảy: 7:30 - 16:00
+        </p>
+
+        <p class="footer-info">
+            <i class="bi bi-calendar-x-fill text-white me-2"></i>
+            Chủ Nhật: Nghỉ
+        </p>
+    </div>
+
+  
+    <div class="footer-center">
+        <div class="footer-links" style="margin-left: 100px;">
+            <a href="/home/GioiThieu">GIỚI THIỆU</a>
+            <a href="/home/Bacsi">BÁC SĨ</a>
+            <a href="/home/ChuyenKhoa">CHUYÊN KHOA</a>
+            <a href="/home/DichVu">DỊCH VỤ KHÁCH HÀNG</a>
+            <a href="/home/DatLichKham">ĐẶT LỊCH KHÁM</a>
+            <a href="/home/LienHe">LIÊN HỆ</a>
+        </div>
+    </div>
+
+
+
+
+    <div class="footer-right">
+        <h5>Đăng Ký Nhận Tin</h5>
+        <p class="text-secondary mb-3">
+            Cập nhật thông tin phòng khám và các dịch vụ khám bệnh.
+        </p>
+        <div class="w-100">
+            <form id="subscribeForm">
+                <div class="input-group mb-3">
+                    <input id="newsletter" type="email" name="email" class="form-control" placeholder="Địa chỉ email của bạn" required aria-label="Email address">
+                    <button class="btn btn-primary" type="submit">Đăng Ký</button>
+
+
+                </div>
+            </form>
+        </div>
+
+        <div id="toastContainer" style="position: fixed; top: 20px; right: 20px; z-index: 1000; display: none;">
+            <div id="toastMessage" class="alert alert-success" role="alert"></div>
+        </div>
+    </div>
+    @*<div class="d-flex flex-column flex-sm-row justify-content-between border-top"
+         style="padding: 10px 40px;">
+        <p class="mb-0" style="margin-left: 10px;">
+            © 2025 Phòng khám. Tất cả các quyền được bảo lưu.
+        </p>
+    </div>*@
+
+
+</footer>
+
+
+
+
+
+
+
+@*<button onclick="topFunction()" id="myBtn" title="Go to top">↑</button>*@
+<!--<button onclick="topFunction()" id="myBtn" title="Go to top">-->
+<!--<span>&#9650;</span>--> <!-- Mũi tên hướng lên -->
+<!--<span>∧</span>--> <!-- Mũi tên hướng lên -->
+<!--</button>-->
+
+<button onclick="topFunction()" id="myBtn" title="Go to top">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Go to top</span>
+</button>
+
+
+
+<script>
+    // Lấy phần tử nút
+    let mybutton = document.getElementById("myBtn");
+
+    // Hiện nút khi cuộn xuống 20px
+    window.onscroll = function () {
+        scrollFunction();
+    };
+
+    function scrollFunction() {
+        if (
+            document.body.scrollTop > 20 ||
+            document.documentElement.scrollTop > 20
+        ) {
+            mybutton.style.display = "block";
+        } else {
+            mybutton.style.display = "none";
+        }
+    }
+
+    // Khi click, cuộn lên đầu trang
+    function topFunction() {
+        document.body.scrollTop = 0;
+        document.documentElement.scrollTop = 0;
+    }
+</script>
+
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#subscribeForm').submit(function (event) {
+            event.preventDefault(); // Ngăn chặn hành động submit mặc định của form
+            console.log("Form submitted via AJAX");
+
+            var email = $('#newsletter').val();
+
+            // Hiển thị thông báo "Đang thực hiện..."
+            $('#toastMessage').text(`Đang thực hiện gửi email đến ${email}...`)
+                .removeClass('alert-success alert-error')
+                .addClass('alert-info'); // Thêm class alert-info để tạo màu nền phù hợp
+            $('#toastContainer').fadeIn();
+
+            // Gửi yêu cầu AJAX
+            $.ajax({
+                url: '/Home/Subscribe',
+                type: 'POST',
+                data: { email: email },
+                success: function (response) {
+                    console.log(response); // Kiểm tra xem server trả về kết quả đúng không
+
+                    // Cập nhật lại toast với kết quả trả về từ server
+                    $('#toastMessage').text(response.message)
+                        .removeClass('alert-info alert-success alert-error')
+                        .addClass(response.success ? 'alert-success' : 'alert-error');
+
+                    setTimeout(function () {
+                        $('#toastContainer').fadeOut();
+                    }, 3000);
+
+                    if (response.success) {
+                        $('#newsletter').val(''); // Xóa email trong form nếu thành công
+                    }
+                },
+                error: function () {
+                    console.log("Error occurred during AJAX request");
+
+                    // Cập nhật toast với thông báo lỗi
+                    $('#toastMessage').text("Đã xảy ra lỗi, vui lòng thử lại sau.")
+                        .removeClass('alert-info alert-success')
+                        .addClass('alert-error');
+
+                    setTimeout(function () {
+                        $('#toastContainer').fadeOut();
+                    }, 3000);
+                }
+            });
+        });
+    });
+
+</script>
